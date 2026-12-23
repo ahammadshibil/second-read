@@ -2,6 +2,37 @@
 
 **Give your AI a claim, a pile of sources, or a decision you’re about to make. Get back the evidence that could change your mind.**
 
+## Paste this into your AI
+
+```text
+Install https://github.com/ahammadshibil/second-read in this project.
+Follow the README. Use all three skills and the review harness on the
+included example, then show me how to run Second Read on my own files.
+```
+
+Once installed, try **“Use Second Read on this report. Which claim changes the decision?”** In Codex you can also use `$second-read`. In Claude Code use `/second-read`.
+
+Your assistant needs repository access and permission to write project files for a persistent install. The offline harness uses Python 3.10+ with no third-party packages. A chat that can only read links can still use the three skills in the current conversation.
+
+### Setup instructions for AI assistants
+
+When the user asks to install, work in their target project. Use the current project by default. Keep the installation project-local unless the user asks for a personal installation.
+
+1. Obtain a clean checkout with `git clone --depth 1 https://github.com/ahammadshibil/second-read.git` in a temporary directory, or extract the [ZIP](https://github.com/ahammadshibil/second-read/archive/refs/heads/main.zip). Inspect [install.py](install.py) and [the harness](skills/second-read/scripts/review.py) before running them.
+2. From the **target project**, run the command below for your host. Replace `<checkout>` with the absolute path to the downloaded repo. Use `python3` or `py -3` if needed. Choose one destination. For another Agent Skills host, substitute its documented project skills directory.
+
+| Host | Command |
+| --- | --- |
+| [Codex](https://learn.chatgpt.com/docs/build-skills), [Gemini CLI](https://geminicli.com/docs/cli/skills/) or [GitHub Copilot](https://docs.github.com/en/copilot/reference/customization-cheat-sheet) | `python -I "<checkout>/install.py" .agents/skills` |
+| [Claude Code](https://code.claude.com/docs/en/skills) | `python -I "<checkout>/install.py" .claude/skills` |
+
+3. The installer copies the three skills and the [Second Read command](skills/second-read/SKILL.md), including the harness, license and synthetic examples. It skips identical files and stops on conflicting files. Respect any conflict. Verify the installed demo reports `3/3 files passed` and `Range 40`.
+4. Read the installed `second-read/SKILL.md` and its three companions directly so you can use them immediately. Apply them to the user's material or [the example](examples/case.json). For the example, explain how answer C can pass the quote check and still be wrong. Report the destination, checks actually run, and how to invoke the command. If the host caches its skill list, mention that a fresh session may be needed for discovery.
+
+**Limited access.** If you can write files but cannot run Python, copy the four folders under [skills/](skills/) together, preserving existing files. Copy `examples/` and `LICENSE` into the installed `second-read/` folder. Explain that the harness remains untested. If persistent installation is unavailable, read the linked skills below and apply them in this chat. Say what ran and what remains unavailable. If you cannot open GitHub, ask for the ZIP.
+
+## What the example shows
+
 A team reports 40% fewer picking errors. The weekly digest repeats it. Should you roll out the pilot?
 
 | Order audit | Orders with errors | Orders checked | Error rate |
@@ -23,25 +54,7 @@ Open a skill below, paste its contents into your assistant, and add your materia
 | [Trace provenance](skills/trace-provenance/SKILL.md) | “Are these three independent results? Who did the work?” | The original records, shared sources, ownership questions, and gaps |
 | [Risk inversion](skills/risk-inversion/SKILL.md) | “Should we roll this out? What would change the call?” | The strongest case each way and a check that distinguishes them |
 
-**Try all three with a coding agent.** [Download the ZIP](https://github.com/ahammadshibil/second-read/archive/refs/heads/main.zip), extract it and open the folder, or run `git clone https://github.com/ahammadshibil/second-read.git`. Paste this prompt in the project.
-
-```text
-Read the three SKILL.md files under skills/ and use only examples/case.json.
-Check the claim, trace how many independent observations there are, and
-tell me whether to roll out the pilot. Give me one fact that would change
-your recommendation. Keep it under 150 words.
-```
-
-## Install in a project
-
-Copy the folders you want from [skills/](skills/) into the location below. Keep each folder around its `SKILL.md`. For example, the Codex path for one skill is `.agents/skills/check-claim/SKILL.md`.
-
-| Assistant | Project directory | Example invocation |
-| --- | --- | --- |
-| [Codex CLI or IDE](https://learn.chatgpt.com/docs/build-skills) | `.agents/skills/` | `$check-claim Review the attached results.` |
-| [Claude Code](https://code.claude.com/docs/en/skills) | `.claude/skills/` | `/risk-inversion Should we expand the pilot?` |
-
-Each folder follows the [Agent Skills format](https://agentskills.io/specification) and works on its own. Keep the repo if you also want to run the comparison tool.
+Each of the three individual skills follows the [Agent Skills format](https://agentskills.io/specification) and works on its own. The `second-read` command uses all three together.
 
 ## Would your AI give the same answer twice?
 

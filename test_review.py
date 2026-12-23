@@ -4,10 +4,10 @@ import io
 import json
 import unittest
 from contextlib import redirect_stdout
+from importlib import import_module
 from pathlib import Path
 
-import review
-
+review = import_module("skills.second-read.scripts.review")
 EXAMPLES = Path(__file__).parent / "examples"
 
 
