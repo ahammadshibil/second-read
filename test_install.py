@@ -22,6 +22,13 @@ class InstallTests(unittest.TestCase):
             cwd=self.project, capture_output=True, text=True, encoding="utf-8",
         )
 
+    def test_chat_guide_includes_all_three_skills(self):
+        guide = (ROOT / "SECOND-READ.txt").read_text(encoding="utf-8")
+        for skill in ("check-claim", "trace-provenance", "risk-inversion"):
+            with self.subTest(skill=skill):
+                source = (ROOT / "skills" / skill / "SKILL.md").read_text(encoding="utf-8")
+                self.assertIn(source.split("---\n", 2)[2].strip(), guide)
+
     def test_project_install_and_rerun(self):
         for folder in (".agents/skills", ".claude/skills"):
             with self.subTest(folder=folder):
