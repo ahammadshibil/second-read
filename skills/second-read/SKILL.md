@@ -25,6 +25,7 @@ When Python 3.10+ and file access are available, use the bundled harness for the
 - For an existing case and answer files, run the second command with those files unchanged. Report failed checks and disagreements.
 - For a fresh company scorecard use `"mode": "round"`, `"stage": "pre-seed"` or `"stage": "seed"`, a `company` string and a `sources` map of IDs to original excerpts. Include the team, budget and prior milestones where supplied. Show the round decision, computed marks and separate proof. Existing `"mode": "pre-seed"` cases still run without a stage field. Check additional decisive claims individually.
 - For a fresh review, make a case JSON object with a string `claim`, a `sources` map from stable IDs to original text, and optionally a `metric` string with units and direction. Preserve the source wording. Use one claim per case. For deep-tech diligence include `"mode": "deep-tech"` and the relevant context in the source excerpts. This checks one decisive claim within the wider investment review.
+- For multiple material bets in round mode, put each in a separate case using the optional `thesis` string. Keep the sources fixed and compare the scores and decisions side by side.
 - Run the first command. Use its printed instructions to produce your own JSON answer in the same session. Save that answer and run the second command. Substitute actual paths and quote paths with spaces.
 
 ```sh

@@ -159,6 +159,8 @@ class RoundTests(unittest.TestCase):
         self.case = review.read(EXAMPLES / "pre-seed.json") | {"mode": "round", "stage": "seed"}
         self.case_id, _ = review.prepare(self.case)
         self.decision = dict(call="hold", team="Builder unknown", business="Storage panels",
+                             opening="Factory requires 12% savings at equal uptime",
+                             bridge="Panel access alone leaves rivals free to copy",
                              milestone="Maintenance costs at equal uptime",
                              timing="Wait for the comparison before financing expansion",
                              evidence=[{"source": "team", "quote": "No company prototype or sales."}])
@@ -178,12 +180,28 @@ class RoundTests(unittest.TestCase):
             self.assertIn("Potential defensibility | 3/10", output)
             self.assertIn(case["stage"].capitalize() + " diligence | hold", output)
 
+    def test_answers_are_thesis_specific(self):
+        component = self.case | {"thesis": "Replaceable panel"}
+        system = self.case | {"thesis": "Whole factory savings"}
+        key, prompt = review.prepare(component)
+        other, _ = review.prepare(system)
+        self.assertIn(component["thesis"], prompt)
+        answer = self.answer | {"case_id": key}
+        result = review.check(answer, component, key)
+        for detail in (component["thesis"], self.decision["bridge"], self.decision["opening"],
+                       answer["science"]["reason"], answer["science"]["next_check"]):
+            self.assertIn(detail, result)
+        with self.assertRaisesRegex(ValueError, "case ID"):
+            review.check(answer, system, other)
+        with self.assertRaisesRegex(ValueError, "thesis"):
+            review.prepare(self.case | {"thesis": " "})
+
     def test_stage_and_cited_decision_required(self):
         for stage in ("growth", "", None):
             with self.assertRaisesRegex(ValueError, "stage"):
                 review.prepare(self.case | {"stage": stage})
         for change in ({"call": "buy"}, {"team": " "}, {"milestone": None},
-                       {"business": ""}, {"timing": 4}, {"evidence": []},
+                       {"opening": ""}, {"bridge": None}, {"business": ""}, {"timing": 4}, {"evidence": []},
                        {"evidence": [{"source": "team", "quote": "Fully funded"}]}):
             with self.subTest(change=change), self.assertRaises(ValueError):
                 review.check(self.answer | {"decision": self.decision | change},

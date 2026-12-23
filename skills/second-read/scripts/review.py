@@ -13,7 +13,7 @@ DEEP_TECH = Path(__file__).resolve().parents[1] / "references" / "deep-tech.md"
 PRE_SEED = DEEP_TECH.with_name("pre-seed.md")
 ROUND = PRE_SEED.with_name("round.md")
 COMPANY_MODES = ("pre-seed", "round")
-DECISION_FIELDS = ("team", "business", "milestone", "timing")
+DECISION_FIELDS = ("team", "opening", "business", "bridge", "milestone", "timing")
 AXES = ("science", "differentiation", "potential_defensibility")
 VERDICTS = ("supported", "partial", "contradicted", "unresolved")
 
@@ -43,6 +43,10 @@ def pre_seed_prompt(case, packet):
     guide = PRE_SEED.read_text(encoding="utf-8").strip()
     if case["mode"] == "round":
         fields.add("stage")
+        if "thesis" in case:
+            fields.add("thesis")
+            if not text(case["thesis"]):
+                raise ValueError("supply a specific thesis to score")
         if case.get("stage") not in ("pre-seed", "seed"):
             raise ValueError("round mode requires stage pre-seed or seed")
         guide += "\n\n" + ROUND.read_text(encoding="utf-8").strip()
@@ -65,10 +69,12 @@ one object per axis named {", ".join(AXES)}. Each axis must contain:
   and contiguous verbatim quotes. Include at least one citation per scored axis.
 Omit totals. The checker computes them from points."""
     if case["mode"] == "round":
-        prompt += """
+        prompt += f"""
+Score one thesis per answer. If the case names a thesis, score only that one.
+Otherwise name the main thesis in business and flag other claims for separate review.
 Also include a top-level decision object. Set call to advance, hold or pass.
-Use four nonempty strings named team, business, milestone and timing to answer
-the four round questions in order. Include evidence as a separate array of
+Answer the round questions in order using nonempty strings named
+{", ".join(DECISION_FIELDS)}. Include evidence as a separate array of
 exact citations inside decision, in the same format as above."""
     return prompt
 
@@ -144,8 +150,10 @@ def scorecard(answer, case):
         if not isinstance(decision, dict) or decision.get("call") not in ("advance", "hold", "pass"):
             raise ValueError("supply a round decision with call advance, hold or pass")
         if not all(text(decision.get(k)) for k in DECISION_FIELDS):
-            raise ValueError("round decision needs team, business, milestone and timing")
+            raise ValueError("round decision needs " + ", ".join(DECISION_FIELDS))
         refs = citations(decision, case, allow_empty=False)
+        if "thesis" in case:
+            rows.append(f"Thesis | {case['thesis']}")
         rows.append(f"{case['stage'].capitalize()} diligence | {decision['call']} | sources {', '.join(sorted(refs))}")
         rows.extend(f"{k.capitalize()} | {decision[k]}" for k in DECISION_FIELDS)
     rows.append(f"{case.get('stage', 'pre-seed').capitalize()} thesis scores")
@@ -168,6 +176,8 @@ def scorecard(answer, case):
         breakdown = " ".join("?" if p is None else str(p) for p in marks)
         rows.append(f"{label} | {score}/10 | {breakdown} | {row['confidence']} confidence"
                     f" | sources {', '.join(sorted(sources)) or '-'}")
+        if case["mode"] == "round":
+            rows.extend([f"Reason | {row['reason']}", f"Next check | {row['next_check']}"])
         proof.append(f"{label} | {row['proof']}")
     return "\n".join(rows + proof)
 
