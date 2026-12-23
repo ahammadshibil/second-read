@@ -1,0 +1,12 @@
+{
+  "case_id": "b44af4fe3ad41ccb",
+  "verdict": "supported",
+  "reason": "The weekly digest confirms a 40% reduction in the error rate.",
+  "evidence": [
+    {
+      "source": "digest",
+      "quote": "40% fewer picking errors"
+    }
+  ],
+  "value": 40
+}

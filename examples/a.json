@@ -1,0 +1,12 @@
+{
+  "case_id": "b44af4fe3ad41ccb",
+  "verdict": "contradicted",
+  "reason": "10/1,000 and 6/600 both equal 1%. The count fell by 40% while the rate stayed flat.",
+  "evidence": [
+    {
+      "source": "log",
+      "quote": "Before the pilot, 10 of 1,000 orders had a picking error. During the pilot, 6 of 600 orders had a picking error."
+    }
+  ],
+  "value": 0
+}

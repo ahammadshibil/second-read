@@ -1,0 +1,16 @@
+{
+  "case_id": "b44af4fe3ad41ccb",
+  "verdict": "contradicted",
+  "reason": "The update describes counts. With 40% fewer orders too, the per-order change was (0.01 - 0.01) / 0.01 = 0%.",
+  "evidence": [
+    {
+      "source": "log",
+      "quote": "10 of 1,000 orders had a picking error. During the pilot, 6 of 600 orders had a picking error."
+    },
+    {
+      "source": "update",
+      "quote": "a 40% drop in picking errors"
+    }
+  ],
+  "value": 0
+}

@@ -1,0 +1,9 @@
+{
+  "claim": "The pilot cut the picking error rate per order by 40%.",
+  "metric": "Relative reduction in the error rate per order, in percent. Positive means fewer errors per order.",
+  "sources": {
+    "log": "Order audit. Before the pilot, 10 of 1,000 orders had a picking error. During the pilot, 6 of 600 orders had a picking error.",
+    "update": "The operations team summarized the order audit as a 40% drop in picking errors.",
+    "digest": "Citing the operations update, the weekly digest reported 40% fewer picking errors."
+  }
+}
