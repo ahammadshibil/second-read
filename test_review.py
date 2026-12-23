@@ -30,6 +30,9 @@ class ReviewTests(unittest.TestCase):
         claim_id, prompt = review.prepare(self.case | {"mode": "deep-tech"})
         self.assertIn(guide, prompt)
         self.assertNotIn(guide, self.prompt)
+        sectors = review.SECTORS.read_text(encoding="utf-8").strip()
+        self.assertIn(sectors, prompt)
+        self.assertNotIn(sectors, self.prompt)
         self.assertNotEqual(claim_id, self.case_id)
         with self.assertRaisesRegex(ValueError, "case ID"):
             review.check(self.answer, self.case, claim_id)
@@ -115,6 +118,16 @@ class PreSeedTests(unittest.TestCase):
         self.case = review.read(EXAMPLES / "pre-seed.json")
         self.answer = review.read(EXAMPLES / "pre-seed-answer.json")
         self.case_id, self.prompt = review.prepare(self.case)
+
+    def test_sector_context_precedes_scores(self):
+        for case in (self.case, self.case | {"mode": "round", "stage": "seed"}):
+            _, prompt = review.prepare(case)
+            self.assertIn(review.SECTORS.read_text(encoding="utf-8").strip(), prompt)
+        result = review.check(self.answer, self.case, self.case_id)
+        for field in ("comparison", "limit"):
+            self.assertLess(result.index(self.answer[field]), result.index("Science |"))
+            with self.assertRaisesRegex(ValueError, "comparison and limit"):
+                review.check(self.answer | {field: " "}, self.case, self.case_id)
 
     def test_three_scores_from_marks(self):
         self.assertIn(review.PRE_SEED.read_text(encoding="utf-8").strip(), self.prompt)

@@ -11,7 +11,8 @@ Use all three skills from https://github.com/ahammadshibil/second-read in this c
 Check my claims against exact quotes and numbers, trace independent sources,
 and give the strongest counterargument and what would change the decision.
 For deep tech, trace the science to the product and the advantage the
-company controls. For pre-seed and seed, explain what would justify
+company controls. Apply the sector guidance to what the customer buys.
+For pre-seed and seed, explain what would justify
 funding this team now. What does the first result prove about the bigger bet?
 Score each distinct thesis on science, differentiation and potential
 defensibility when requested. Report current proof separately.
@@ -44,6 +45,8 @@ Paste this with a deck, research note or investment memo in a chat that can read
 ```text
 Use https://github.com/ahammadshibil/second-read for deep-tech diligence.
 What is scientifically hard here? What has this team actually solved?
+Use the sector guidance. Identify the evidence that belongs to each product
+and what could still fail between today's result and the buyer's decision.
 Compare it with the best alternative. Separate technical differentiation,
 defensibility and adoption. What could this round prove that changes the deal?
 For pre-seed or seed, judge the round, then score science, differentiation and potential defensibility
@@ -51,7 +54,7 @@ out of 10 each. Show current evidence separately. If the link fails,
 apply those questions directly and explain your scoring assumptions.
 ```
 
-For a science or engineering company, use the [deep-tech guide](skills/second-read/references/deep-tech.md) when accessible. If only this page opens, apply these rules here.
+For a science or engineering company, use the [deep-tech guide](skills/second-read/references/deep-tech.md) and [sector guidance](skills/second-read/references/sectors.md). If only this page opens, use the rules and sector guidance below.
 
 - Start with the founders’ strongest thesis. Locate the bottleneck and trace the mechanism from measured signal to system performance to buyer value. Show where the evidence ends. Calculate the system limit when possible. Compare with the closest credible alternative at matched quality, scale and cost.
 - Credit specific scientific and engineering advances. Separate external papers, earlier lab work, company results and independent repeats. Distinguish repeated readings of one sample from variation across units and production lots. Identify a result that would distinguish the mechanism from its strongest rival explanation.
@@ -73,6 +76,46 @@ A factory camera cuts exposure from 20 ms to 5 ms. The next best camera takes 6 
 [Fictional case](examples/deep-tech.json) · [Worked answer](examples/deep-tech-answer.json)
 
 </details>
+
+## What counts as progress in this sector?
+
+Choose by **what the investor is buying**. A research instrument, a medicine and the right to license a discovery can come from the same lab. Each has a different buyer, alternative and reason to fail. Use only the relevant sections. Review separate bets separately. If none fits, identify the closest domain standard and the specialist question still open.
+
+Before any score, give a short account of **what was observed, what it supports, what remains open and who can decide next**. Name the unit of evidence and the unit the customer pays for. Explain the scientific or engineering constraint between them. For a comparison across sectors, match the uncertainty the first cheque buys. Equal marks for different mechanisms do not establish equal maturity or risk. Attribute each result to the party that earned it. Explain what the company adds beyond an accessible paper or component. Where numbers allow, show the denominator and the implied buyer metric, including losses.
+
+Read the examples below as investor questions. The links explain methods and distinctions. They supply no evidence about the company. Use the information in the case, respect its cutoff and label any assumptions. A missing later milestone can be precisely what this round should fund.
+
+### Biology and health
+
+- **Therapeutic asset.** Name the intended use and the best alternative for that patient group. Distinguish a plausible biological rationale, a company result, evidence relevant to the intended use and patient benefit. Check which of these the reported endpoint can support. An early signal can justify diligence while durability, tolerability and a meaningful advantage over care remain unknown. Identify whether the result came from the founders, a licensor or the company. [FDA on surrogate endpoints](https://www.fda.gov/drugs/development-resources/surrogate-endpoint-resources-drug-and-biologic-development)
+- **Delivery technology.** Separate the value of a partner's payload, the contribution of the carrier and the ability to use it in another program. A signal that material arrived, a useful effect in the intended setting and an acceptable product are different claims. What existing evidence attributes the advantage to the carrier? What changes if the partner owns the combined result? Compare the best partner alternative for that job. Keep access for evaluation, commercial use and reuse of learning distinct. [NIH licensing examples](https://www.nhlbi.nih.gov/about/intramural-research/licensing-agreements)
+- **Discovery platform.** Count all initiated programs at a common starting point and date. Separate program origin from status. Distinguish stopped, active and unreported outcomes within each group. Bound the impact of missing outcomes. Compare like milestones and time at risk. Shortlisting, an option, a licence, cash received and contingent payments mean different things. A strong asset can justify the company on its own. For transfer, ask whether prior work improved an independent later decision after accounting for easier cases, sponsor contributions and staff time. [NCATS on generalizable solutions](https://ncats.nih.gov/about/about-translational-science/principles)
+- **Research tool or diagnostic.** A lab order supports demand for the tool. Check repeat use, variation across operators and sites, and cost per usable answer. A clinical claim also requires a defined population, reference standard and decision that would change. Check class prevalence, false positives and misses against a simple baseline. Count independent people and check for overlap between development and evaluation. [OHDSI prediction and external validation](https://github.com/OHDSI/PatientLevelPrediction) · [FDA context of use](https://www.fda.gov/drugs/biomarker-qualification-program/context-use)
+
+### Semiconductors and computing
+
+- **Design IP.** Identify the exact revision and workload. Simulation or FPGA emulation can support functional feasibility. Separate verification coverage, synthesis estimates, post-layout timing and power, and measured silicon. Ask which process, libraries, voltage, temperature and workload assumptions changed. A licensable block can advance on credible integration evidence before a chip exists. Check the customer's verification burden, interfaces, software support and freedom to replace it. [OpenTitan signoff](https://opentitan.org/book/doc/project_governance/checklist/index.html) · [OpenROAD flow](https://github.com/The-OpenROAD-Project/OpenROAD-flow-scripts)
+- **A chip sold as a product.** Tapeout commits a design to manufacture. Distinguish first working parts, qualification, a design selection, orders and saleable volume. Trace losses at each stage. Divide total cost incurred by units shipped to specification. Charge packaging and test only to units reaching those steps. Include redesign risk and the volume needed to recover one-time costs. A public instruction set leaves implementation, tooling and qualification open to differentiation. [Chiplet cost and yield model](https://github.com/google/chiplets-cost-model)
+- **Accelerators.** Reconcile numerical precision and output quality before comparing speed. Compare at matched service requirements. Account for batch size, memory traffic, host overhead and software maturity. For interactive service compare throughput at the buyer's tail-latency limit and energy per accepted job across the full system. For offline work sustained throughput may matter more. Distinguish a faster kernel from an application that customers can afford to port. [MLCommons inference rules](https://github.com/mlcommons/inference_policies) · [Power measurement](https://github.com/mlcommons/inference_policies/blob/master/power_measurement.adoc)
+
+### Energy, materials and manufacturing
+
+- **Storage.** Separate power, usable energy, discharge duration, calendar aging and wear in service. Compare alternatives serving the same demand over time. Check actual duty, losses, replacements, downtime and delivered cost. A cell result leaves pack and project economics open. A lifetime model only helps where its assumptions apply. [BLAST-Lite](https://github.com/NatLabRockies/BLAST-Lite) · [System Advisor Model](https://github.com/NatLabRockies/SAM)
+- **Industrial processes and materials.** A predicted property, a selected sample, a repeatable lot and customer-accepted output resolve different risks. Check variation, rejected output, input contracts, rework, throughput and price by grade. A process can improve a material while losing money per acceptable unit. For installed products include fitting, degradation and replacement. Ask which qualification or know-how travels to a second line. [Matbench](https://github.com/materialsproject/matbench) · [Process cost sensitivity](https://github.com/jschneidewind/pyH2A)
+- **Power and infrastructure.** Draw the boundary around the whole plant. Deduct internal consumption from gross output, then account for availability, maintenance and capital at realistic utilization. Separate the economics of an intermediate tool from evidence that it reduces the scientific uncertainty of the final system. [UKAEA PROCESS](https://github.com/ukaea/PROCESS)
+
+### Space, robotics and engineering software
+
+- **Space.** Assign heritage to the component and operating environment actually demonstrated. A flight-proven component can sit inside an unproven system. Separate ground integration, flight qualification, mission success and repeat service. A component competes with other components. For a service compare waiting, replacing or buying elsewhere. Check the cadence and utilization required to break even. [NASA readiness definitions](https://www.nasa.gov/directorates/somd/space-communications-navigation-program/technology-readiness-levels/) · [F´ flight software](https://github.com/nasa/fprime)
+- **Robotics and inspection.** Compare accepted output across the real product mix per staffed hour. Include changeovers, interventions, rare stoppages, false rejects and escaped defects. Ask whether a warning arrives early enough to act. Separate a repeatable product from the engineering work each installation still needs. [RobotPerf computing benchmarks](https://github.com/robotperf/benchmarks)
+- **Engineering software.** A benchmark win, a paid pilot and lower cost per accepted change are separate claims. Check review, rework, integration and downstream failures at matched quality. Identify what is reusable after customer-specific services and data restrictions. [SWE-bench](https://github.com/SWE-bench/SWE-bench)
+
+### How the same evidence changes the call
+
+- **A partner licenses one program.** Advance diligence on the asset and verify what the partner actually committed. Keep the repeatability of the discovery process open. If the company bought the program in, the deal says even less about internal origination.
+- **An integrator accepts an emulated design.** That may justify a paid integration review. A promise to supply chips needs its own economics. In a fictional batch, 100 starts at $30 plus packaging 60 parts at $15 costs $3,900. At 50 passing parts that is $78 each before other costs. Selling for $75 loses money even if the design is excellent. Licensing may survive if a partner can manufacture economically.
+
+**Conclude with one immediate funding decision and a separate verdict for each material bet.** State what failure would invalidate the mechanism, what would change the engineering plan and what could leave a viable product with weak economics. Pick the earliest decisive record or outside judgment. A later qualification can wait when this round buys feasibility.
 
 ## Should this round be funded?
 
@@ -203,6 +246,8 @@ The ID changes with the case or prompt. It cannot authenticate a run or detect c
 
 ### Review a pre-seed or seed round offline
 
+Both company modes ask for two top-level text fields before the marks. Use `comparison` for the product, buyer, alternative and unit of value. Use `limit` for what the evidence supports and where it could fail to transfer. The guide is included in the prompt. No network access is needed. Regenerate prior deep-tech, pre-seed and round answers when the prompt changes.
+
 Use the company example below. For a stage-specific decision, set `"mode": "round"` and add `"stage": "pre-seed"` or `"stage": "seed"`. Include the founders' prior work, access, original milestones, round terms and current progress in the source excerpts when available. The generated prompt asks for the financing decision separately from the scores. The checker verifies the fields and citations. Exercise judgment about the decision itself.
 
 For multiple bets, add a `"thesis"` string and run one case per thesis with the same sources. For example, compare `"A cheaper replacement panel"` with `"Lower annual heating costs for the factory"`. A cheaper part could leak more heat. Each answer is tied to its own prompt. Regenerate older round answers with the new questions.
@@ -219,6 +264,8 @@ python review.py examples/pre-seed.json examples/pre-seed-answer.json
 The assistant chooses the marks and explains the evidence. Python checks all three sets of five marks, required explanations and exact quotes, then adds the scores. A `null` mark widens the interval by two. Each reply gets its own breakdown. Read the rationale and proof in the reply before acting on a score.
 
 ## Where the ideas came from
+
+[Biotech Investment Workbench](https://github.com/BowenZZZZZZZ/biotech-investment-workbench) separates evidence, interpretation and unanswered questions for individual assets. [DD-Copilot](https://github.com/jjpp01x/dd-copilot) checks quantitative claims against source text. The sector guide links to technical references for specific comparisons. Second Read runs in your existing assistant without installing or sending data to those projects.
 
 [Assay](https://github.com/ahammadshibil/assay) inspired the distinction between finding a source and establishing a claim. [Triplicate](https://github.com/ahammadshibil/triplicate) inspired fixing the input, reporting failures, and showing the spread. [AutoNext](https://github.com/ahammadshibil/autonext) contributed the idea of judging decisions with evidence available at the time.
 

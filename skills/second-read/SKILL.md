@@ -16,6 +16,8 @@ Read the three companion skills below. Paths are relative to this skill folder. 
 
 For deep-tech companies, scientific pitches and engineering investment memos, read [Deep-tech investment reviews](references/deep-tech.md) before applying those steps. Use it even when the request simply asks how differentiated a company is. Separate the science, the company's contribution and what this round could prove. Score only if requested.
 
+Read [What counts as progress in this sector?](references/sectors.md) for those reviews. Use the sections that match the individual asset, component or service. Before scoring, identify what the specific evidence supports and which step to the customer's decision remains open.
+
 For pre-seed and seed diligence, read [Should this round be funded?](references/round.md). For either stage use the [thesis scorecard](references/pre-seed.md) when scoring is requested. Keep the three thesis scores, current proof and the decision about this round separate. Identify the main hypothesis behind each score when the company combines an asset with a platform.
 
 ## Check the quotes
