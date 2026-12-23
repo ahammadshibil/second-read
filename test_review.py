@@ -25,6 +25,31 @@ class ReviewTests(unittest.TestCase):
         self.assertIn(self.case["claim"], self.prompt)
         self.assertEqual(self.checked(), ("contradicted", {"log"}, 0))
 
+    def test_deep_tech_is_opt_in(self):
+        guide = review.DEEP_TECH.read_text(encoding="utf-8").strip()
+        claim_id, prompt = review.prepare(self.case | {"mode": "deep-tech"})
+        self.assertIn(guide, prompt)
+        self.assertNotIn(guide, self.prompt)
+        self.assertNotEqual(claim_id, self.case_id)
+        with self.assertRaisesRegex(ValueError, "case ID"):
+            review.check(self.answer, self.case, claim_id)
+        with self.assertRaisesRegex(ValueError, "mode"):
+            review.prepare(self.case | {"mode": "typo"})
+
+    def test_deep_tech_answer_contract(self):
+        case = review.read(EXAMPLES / "deep-tech.json")
+        answer = review.read(EXAMPLES / "deep-tech-answer.json")
+        case_id, _ = review.prepare(case)
+        self.assertEqual(review.check(answer, case, case_id),
+                         ("contradicted", {"line", "bench"}, None))
+        for key in ("comparison", "limit", "next_check"):
+            for invalid in ("  ", None, 1):
+                with self.subTest(key=key, invalid=invalid), self.assertRaisesRegex(ValueError, key):
+                    review.check(answer | {key: invalid}, case, case_id)
+        with self.assertRaisesRegex(ValueError, "quote"):
+            review.check(answer | {"evidence": [{"source": "line", "quote": "matched accuracy"}]},
+                         case, case_id)
+
     def test_changed_input_breaks_comparison(self):
         for change in ({"claim": "Fewer errors"}, {"metric": "Count"}, {"sources": {"log": "new"}}):
             other_id, _ = review.prepare(self.case | change)

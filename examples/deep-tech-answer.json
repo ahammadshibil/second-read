@@ -1,0 +1,27 @@
+{
+  "case_id": "dae6efcbbcb5341f",
+  "verdict": "contradicted",
+  "reason": "Exposure is 20 / 5 = 4 times as fast. With 80 ms fixed handling, throughput scales as the inverse of total time. The model gives 100 / 85 = 1.176 times installed throughput. Even instantaneous exposure caps that ratio at 100 / 80 = 1.25. Actual production performance remains unmeasured.",
+  "evidence": [
+    {
+      "source": "bench",
+      "quote": "exposure took 20 ms on the installed camera, 5 ms on our prototype and 6 ms on the fastest available rival."
+    },
+    {
+      "source": "bench",
+      "quote": "We did not measure missed defects."
+    },
+    {
+      "source": "line",
+      "quote": "Each part needs one exposure and 80 ms of handling. Steps run in series with no overlap. Handling time is fixed."
+    },
+    {
+      "source": "line",
+      "quote": "The plant requires at least 10% higher throughput than the best available replacement at equal defect detection."
+    }
+  ],
+  "value": null,
+  "comparison": "Against the 6 ms rival the implied gain is 86 / 85 - 1 = 1.18%. Even zero exposure yields only 86 / 80 - 1 = 7.5%.",
+  "limit": "The 80 ms fixed handling time bounds the gain even if exposure vanished. Defect detection at shorter exposure is a separate open question.",
+  "next_check": "Pass on the speed case for this line. Reopen if independent plant records overturn the timing assumptions and show at least 10% more throughput than the best replacement with equal detection. Otherwise investigate a different use."
+}

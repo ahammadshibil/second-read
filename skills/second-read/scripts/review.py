@@ -9,6 +9,7 @@ from collections import Counter
 from pathlib import Path
 
 SKILL = Path(__file__).resolve().parents[2] / "check-claim" / "SKILL.md"
+DEEP_TECH = Path(__file__).resolve().parents[1] / "references" / "deep-tech.md"
 VERDICTS = ("supported", "partial", "contradicted", "unresolved")
 
 
@@ -40,10 +41,14 @@ def prepare(case):
         raise ValueError("each source needs a nonempty ID and text")
     if "metric" in case and not text(case["metric"]):
         raise ValueError("define the metric and its units in words")
-    if case.keys() - {"claim", "sources", "metric"}:
-        raise ValueError("only claim, sources and optional metric are accepted")
+    if case.keys() - {"claim", "sources", "metric", "mode"}:
+        raise ValueError("expected claim, sources and optional metric or mode")
+    if "mode" in case and case["mode"] != "deep-tech":
+        raise ValueError("use deep-tech mode or omit mode for an ordinary claim")
 
     instructions = SKILL.read_text(encoding="utf-8").split("---\n", 2)[2]
+    if case.get("mode") == "deep-tech":
+        instructions = instructions.strip() + "\n\n" + DEEP_TECH.read_text(encoding="utf-8")
     packet = json.dumps(case, ensure_ascii=False, sort_keys=True, indent=2)
     prompt = f"""{instructions.strip()}
 
@@ -57,6 +62,12 @@ Return one JSON object without Markdown. Include these fields:
 - evidence: an array of objects like {{"source":"ID","quote":"exact passage"}}.
   Use the supplied source keys and contiguous, verbatim quotes. Only unresolved may have no evidence.
 - value: a number in the requested metric's units, or null if absent or unknowable."""
+    if case.get("mode") == "deep-tech":
+        prompt += """
+- comparison: name the closest relevant alternative and conditions, or the missing comparison.
+- limit: state the first unsupported inference from the science to the company's advantage.
+- next_check: identify the decisive record or comparison and what result changes the round decision.
+For this single claim omit scores. Use the three fields above as nonempty strings."""
     case_id = hashlib.sha256(prompt.encode()).hexdigest()[:16]
     return case_id, f"{prompt}\n\ncase_id: {case_id}"
 
@@ -67,6 +78,10 @@ def check(answer, case, case_id):
     verdict = answer.get("verdict")
     if verdict not in VERDICTS or not text(answer.get("reason")):
         raise ValueError("expected a valid verdict and a reason")
+    if case.get("mode") == "deep-tech":
+        for field in ("comparison", "limit", "next_check"):
+            if not text(answer.get(field)):
+                raise ValueError(f"deep-tech answers need {field}")
     evidence = answer.get("evidence")
     if not isinstance(evidence, list) or (not evidence and verdict != "unresolved"):
         raise ValueError("provide evidence as a list of citations")

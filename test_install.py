@@ -24,6 +24,8 @@ class InstallTests(unittest.TestCase):
 
     def test_chat_guide_includes_all_three_skills(self):
         guide = (ROOT / "SECOND-READ.txt").read_text(encoding="utf-8")
+        deep_tech = ROOT / "skills" / "second-read" / "references" / "deep-tech.md"
+        self.assertIn(deep_tech.read_text(encoding="utf-8").strip(), guide)
         for skill in ("check-claim", "trace-provenance", "risk-inversion"):
             with self.subTest(skill=skill):
                 source = (ROOT / "skills" / skill / "SKILL.md").read_text(encoding="utf-8")
@@ -36,6 +38,7 @@ class InstallTests(unittest.TestCase):
                 self.assertEqual(result.returncode, 0, result.stderr)
                 self.assertIn("3/3 files passed", result.stdout)
                 self.assertIn("Range 40", result.stdout)
+                self.assertIn("deep-tech-answer.json | contradicted", result.stdout)
                 dest = self.project / folder
                 self.assertEqual({f.parent.name for f in dest.glob("*/SKILL.md")},
                                  {"check-claim", "trace-provenance", "risk-inversion", "second-read"})
@@ -45,6 +48,12 @@ class InstallTests(unittest.TestCase):
                 )
                 self.assertEqual(prompt, subprocess.check_output(
                     [sys.executable, "-I", "review.py", "examples/case.json"], cwd=ROOT))
+                deep_prompt = subprocess.check_output(
+                    [sys.executable, "-I", "scripts/review.py", "examples/deep-tech.json"],
+                    cwd=dest / "second-read",
+                )
+                self.assertEqual(deep_prompt, subprocess.check_output(
+                    [sys.executable, "-I", "review.py", "examples/deep-tech.json"], cwd=ROOT))
                 again = self.run_install(folder)
                 self.assertEqual(again.returncode, 0, again.stderr)
                 self.assertIn("0 new files", again.stdout)

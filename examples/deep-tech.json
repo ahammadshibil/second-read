@@ -1,0 +1,9 @@
+{
+  "mode": "deep-tech",
+  "claim": "At equal defect detection, replacing the installed camera quadruples inspection throughput on this line.",
+  "sources": {
+    "deck": "Seed pitch. Our camera makes inspection four times faster. We have no sales yet.",
+    "bench": "Company bench log. On the same test target, exposure took 20 ms on the installed camera, 5 ms on our prototype and 6 ms on the fastest available rival. We did not measure missed defects.",
+    "line": "Plant timing sheet. Each part needs one exposure and 80 ms of handling. Steps run in series with no overlap. Handling time is fixed. The plant requires at least 10% higher throughput than the best available replacement at equal defect detection."
+  }
+}

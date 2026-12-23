@@ -1,6 +1,6 @@
 ---
 name: second-read
-description: Run a full Second Read review of a report, claim or decision. Combine claim checking, source tracing, risk inversion and offline quote verification. Use when asked to run Second Read, apply all three skills, or compare AI reviews.
+description: Run Second Read on a report, claim or decision, including deep-tech investment diligence. Check claims, trace sources, challenge decisions and verify quotes. Use when asked to run Second Read, apply all three skills or compare AI reviews.
 license: MIT
 ---
 
@@ -14,12 +14,14 @@ Read the three companion skills below. Paths are relative to this skill folder. 
 2. **Trace the evidence** with `../trace-provenance/SKILL.md`. Group retellings by the original event. Report how many independent observations can actually be established.
 3. **Challenge the decision** with `../risk-inversion/SKILL.md`. Ask how the best evidence could be true and the proposed action still fail. Give a decision and the observation that would change it. If the user supplied no decision, challenge the strongest inference instead.
 
+For deep-tech companies, scientific pitches and engineering investment memos, read [Deep-tech investment reviews](references/deep-tech.md) before applying those steps. Use it even when the request simply asks how differentiated a company is. Separate the science, the company's contribution and what this round could prove. Score only if requested.
+
 ## Check the quotes
 
 When Python 3.10+ and file access are available, use the bundled harness for the decisive claim. Resolve `scripts/review.py` from this folder. Use temporary files in an authorized location and keep user data out of the skill folder.
 
 - For an existing case and answer files, run the second command with those files unchanged. Report failed checks and disagreements.
-- For a fresh review, make a case JSON object with a string `claim`, a `sources` map from stable IDs to original text, and optionally a `metric` string with units and direction. Preserve the source wording. Use one claim per case.
+- For a fresh review, make a case JSON object with a string `claim`, a `sources` map from stable IDs to original text, and optionally a `metric` string with units and direction. Preserve the source wording. Use one claim per case. For deep-tech diligence include `"mode": "deep-tech"` and the relevant context in the source excerpts. This checks one decisive claim within the wider investment review.
 - Run the first command. Use its printed instructions to produce your own JSON answer in the same session. Save that answer and run the second command. Substitute actual paths and quote paths with spaces.
 
 ```sh
