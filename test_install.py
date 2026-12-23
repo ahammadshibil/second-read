@@ -26,6 +26,9 @@ class InstallTests(unittest.TestCase):
         guide = (ROOT / "SECOND-READ.txt").read_text(encoding="utf-8")
         deep_tech = ROOT / "skills" / "second-read" / "references" / "deep-tech.md"
         self.assertIn(deep_tech.read_text(encoding="utf-8").strip(), guide)
+        rubric = deep_tech.with_name("pre-seed.md").read_text(encoding="utf-8").strip()
+        self.assertIn(rubric, guide)
+        self.assertIn(rubric, (ROOT / "README.md").read_text(encoding="utf-8"))
         for skill in ("check-claim", "trace-provenance", "risk-inversion"):
             with self.subTest(skill=skill):
                 source = (ROOT / "skills" / skill / "SKILL.md").read_text(encoding="utf-8")
@@ -39,6 +42,7 @@ class InstallTests(unittest.TestCase):
                 self.assertIn("3/3 files passed", result.stdout)
                 self.assertIn("Range 40", result.stdout)
                 self.assertIn("deep-tech-answer.json | contradicted", result.stdout)
+                self.assertIn("Potential defensibility | 3/10", result.stdout)
                 dest = self.project / folder
                 self.assertEqual({f.parent.name for f in dest.glob("*/SKILL.md")},
                                  {"check-claim", "trace-provenance", "risk-inversion", "second-read"})

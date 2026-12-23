@@ -11,7 +11,8 @@ Use all three skills from https://github.com/ahammadshibil/second-read in this c
 Check my claims against exact quotes and numbers, trace independent sources,
 and give the strongest counterargument and what would change the decision.
 For deep tech, trace the science to the product and the advantage the
-company controls. Judge what this round can prove. Leave unknowns unrated.
+company controls. When scoring pre-seed companies, rate the science,
+differentiation and potential defensibility separately from current proof.
 If the link won't open, say so and use those steps. If I haven't shared
 anything to review yet, ask me for it.
 ```
@@ -43,7 +44,9 @@ Use https://github.com/ahammadshibil/second-read for deep-tech diligence.
 What is scientifically hard here? What has this team actually solved?
 Compare it with the best alternative. Separate technical differentiation,
 defensibility and adoption. What could this round prove that changes the deal?
-If the link fails, apply those questions directly. Leave unknowns unrated.
+For pre-seed, score science, differentiation and potential defensibility
+out of 10 each. Show current evidence separately. If the link fails,
+apply those questions directly and explain your scoring assumptions.
 ```
 
 For a science or engineering company, use the [deep-tech guide](skills/second-read/references/deep-tech.md) when accessible. If only this page opens, apply these rules here.
@@ -51,7 +54,7 @@ For a science or engineering company, use the [deep-tech guide](skills/second-re
 - Start with the founders’ strongest thesis. Locate the bottleneck and trace the mechanism from measured signal to system performance to buyer value. Show where the evidence ends. Calculate the system limit when possible. Compare with the closest credible alternative at matched quality, scale and cost.
 - Credit specific scientific and engineering advances. Separate external papers, earlier lab work, company results and independent repeats. Distinguish repeated readings of one sample from variation across units and production lots. Identify a result that would distinguish the mechanism from its strongest rival explanation.
 - Check whether the company controls the advantage, what a rival could bypass and whether learning improves a later decision under comparable conditions.
-- Judge technical differentiation, defensibility and adoption separately. Missing sales cannot erase technical progress. Score only on request. Respect a supplied rubric. Otherwise use **unrated** for missing evidence, **0–2** for demonstrated parity or blocked access, **3–5** for a limited comparative result or partial barrier, **6–8** for repeated relevant wins or credible control, and **9–10** for independent system proof or a durable barrier tested against a rival. Give the basis and confidence for each axis.
+- Judge technical differentiation, defensibility and adoption separately. Missing sales cannot erase technical progress. Score only on request. Respect a supplied rubric. For **demonstrated advantages** use **unrated** for missing evidence, **0–2** for demonstrated parity or blocked access, **3–5** for a limited comparative result or partial barrier, **6–8** for repeated relevant wins or credible control, and **9–10** for independent system proof or a durable barrier tested against a rival. Give the basis and confidence for each axis.
 - End with the smallest check that changes the decision at this round, what the financing can resolve in time, and what to do on a positive, negative or ambiguous result.
 
 <details>
@@ -68,6 +71,26 @@ A factory camera cuts exposure from 20 ms to 5 ms. The next best camera takes 6 
 [Fictional case](examples/deep-tech.json) · [Worked answer](examples/deep-tech-answer.json)
 
 </details>
+
+## Pre-seed deep-tech scorecard
+
+When asked to score a pre-seed or formation-stage company, give **three thesis scores out of 10** and a **separate account of proof today**. Use these criteria in place of the current-evidence bands for the thesis. Apply the usual claim, provenance and risk checks throughout. Respect any requested custom rubric and label what it measures.
+
+State the use case, strongest alternative and central assumption. Judge the proposal as described today, including credible objections. Do not assume the team succeeds. An early company can earn high marks before it has sales, prototypes or signed licences. Unrelated revenue changes the traction record alone. Ambition, market size, funding and scientific difficulty alone earn no points.
+
+| Axis | Five criteria in scoring order |
+| --- | --- |
+| Science | A real limiting constraint · a coherent mechanism · relevant prior evidence · a credible bridge to intended use · a prediction that distinguishes the mechanism from its strongest rival explanation |
+| Differentiation | A specific gap left by the strongest alternative · a distinct technical or process choice · a reason that choice changes the outcome · a material user benefit if it works · a net advantage after tradeoffs and integration costs |
+| Potential defensibility | A scarce asset the work could create · a credible route to control it · a reason the advantage could deepen or persist · time or cost for a capable rival to reproduce it · resistance to a different route to the same benefit |
+
+For each criterion give **2** for a specific, compelling case that addresses the main objection, **1** for a plausible case with a named unresolved assumption, or **0** for a concrete weakness or contrary evidence. Use **?** only when there is no basis to judge even the proposal. For example, a rival already selling the same unrestricted solution is contrary evidence (0). A costly qualification step without an estimate can be plausible (1). No information about replication at all is unknown (?). Lack of company validation alone is never a zero or a reason to abstain. Add the five marks on each axis. For unknowns show the possible interval, adding 0 to 2 per unknown, and identify the missing fact. Never average axes. Flag a fatal contradiction separately even if the total looks attractive.
+
+Show the five marks, total, confidence (low, medium or high), decisive source and what would change each score. Explain what separates it from 9. Report external precedent, company work, independent verification, commercial traction and rights separately where relevant. A paper can support the science while company performance remains open. A proposed licence can support a route to control without establishing ownership. Keep proof gaps visible even at 10. These are investor judgments, never probabilities.
+
+End with the smallest diligence decision that could reverse the call. Say what a negative or ambiguous result would mean.
+
+[Fictional company](examples/pre-seed.json) · [Worked scorecard](examples/pre-seed-answer.json)
 
 ## Try the example
 
@@ -104,7 +127,7 @@ Only follow these installation steps when the user asks for a coding project ins
 | [Codex](https://learn.chatgpt.com/docs/build-skills), [Gemini CLI](https://geminicli.com/docs/cli/skills/) or [GitHub Copilot](https://docs.github.com/en/copilot/reference/customization-cheat-sheet) | `python -I "<checkout>/install.py" .agents/skills` |
 | [Claude Code](https://code.claude.com/docs/en/skills) | `python -I "<checkout>/install.py" .claude/skills` |
 
-3. The installer copies the three skills and the [Second Read command](skills/second-read/SKILL.md), including the investment guide, harness, license and synthetic examples. It skips identical files and stops on conflicting files. Respect any conflict. Verify the first demo reports `3/3 files passed` and `Range 40`, and the deep-tech example reports `1/1 files passed`.
+3. The installer copies the three skills and the [Second Read command](skills/second-read/SKILL.md), including both investment guides, the harness, license and synthetic examples. It skips identical files and stops on conflicting files. Respect any conflict. Verify the first demo reports `3/3 files passed` and `Range 40`, and each investment example reports `1/1 files passed`.
 4. Read the installed `second-read/SKILL.md` and its three companions directly so you can use them immediately. Apply them to the user's material or [the example](examples/case.json). For the example, explain how answer C can pass the quote check and still be wrong. Report the destination, checks actually run, and how to invoke the command. If the host caches its skill list, mention that a fresh session may be needed for discovery.
 
 **Limited access.** If you can write files but cannot run Python, copy the four folders under [skills/](skills/) together, preserving existing files. Copy `examples/` and `LICENSE` into the installed `second-read/` folder. Explain that the harness remains untested. If persistent installation is unavailable, use the in-chat review above.
@@ -152,6 +175,17 @@ python review.py examples/deep-tech.json examples/deep-tech-answer.json
 ```
 
 The ID changes with the case or prompt. It cannot authenticate a run or detect copied responses in different files. Check the reasoning, units, independence, and original documents yourself. Run the offline tests with `python -m unittest -v`.
+
+### Run a pre-seed scorecard offline
+
+Copy [the company example](examples/pre-seed.json) into `local/`. Keep `"mode": "pre-seed"` and replace the company and source excerpts. Give the first command's prompt to your assistant and save its JSON reply. Run the second command with your own paths to check it. The example below uses the included fictional company and hand-written response.
+
+```sh
+python review.py examples/pre-seed.json
+python review.py examples/pre-seed.json examples/pre-seed-answer.json
+```
+
+The assistant chooses the marks and explains the evidence. Python checks all three sets of five marks, required explanations and exact quotes, then adds the scores. A `null` mark widens the interval by two. Each reply gets its own breakdown. Read the rationale and proof in the reply before acting on a score.
 
 ## Where the ideas came from
 

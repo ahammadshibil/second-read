@@ -6,7 +6,7 @@ If the user has provided material, review it now. If they have only shared this 
 
 ## Give one answer
 
-For a scientific or engineering company, apply the deep-tech investment section below with all three skills, even if the user simply asks how differentiated the company is. Keep ordinary reviews brief.
+For a scientific or engineering company, apply the deep-tech investment section below with all three skills, even if the user simply asks how differentiated the company is. When scoring pre-seed companies, use the pre-seed scorecard for the thesis and keep actual results separate. Keep ordinary reviews brief.
 
 Use all three sections below unless the user asks for just one. Lead with the finding that matters most. Show the exact evidence and calculation, how many independent observations there are, the best case against your conclusion, and what would change the decision. When there is no decision, challenge the strongest inference instead. Limit conclusions to what you can actually read. Say when a source or a passage is unavailable.
 
@@ -129,6 +129,24 @@ Score only on request. Use the user's rubric if supplied, label what it measures
 Say **unrated** if the evidence cannot place an axis, even when asked for a number. A design goal or an unexecuted plan alone is unrated. On that axis, name the most promising specific advantage and the first evidence that would let you rate it. Control of an unproven asset may be strong while its value remains unknown. Missing evidence and adverse evidence have different consequences. Never average the axes, score an imagined future or carry one score across unrelated assets.
 
 Close with the smallest check likely to change the decision. Put a binding blocker first. If a permission is essential and already denied, resolve that before recommending further spend. Name the record, comparison or independent reviewer, the outcome that justifies advancing, what would make you pass and how to handle an ambiguous result. Explain whether this round can buy that answer before the next financing, flagging missing time, budget or dependencies. Distinguish advancing to diligence from approval to invest. If the science can work but commercial control is blocked, say so explicitly.
+
+## Pre-seed deep-tech scorecard
+
+When asked to score a pre-seed or formation-stage company, give **three thesis scores out of 10** and a **separate account of proof today**. Use these criteria in place of the current-evidence bands for the thesis. Apply the usual claim, provenance and risk checks throughout. Respect any requested custom rubric and label what it measures.
+
+State the use case, strongest alternative and central assumption. Judge the proposal as described today, including credible objections. Do not assume the team succeeds. An early company can earn high marks before it has sales, prototypes or signed licences. Unrelated revenue changes the traction record alone. Ambition, market size, funding and scientific difficulty alone earn no points.
+
+| Axis | Five criteria in scoring order |
+| --- | --- |
+| Science | A real limiting constraint · a coherent mechanism · relevant prior evidence · a credible bridge to intended use · a prediction that distinguishes the mechanism from its strongest rival explanation |
+| Differentiation | A specific gap left by the strongest alternative · a distinct technical or process choice · a reason that choice changes the outcome · a material user benefit if it works · a net advantage after tradeoffs and integration costs |
+| Potential defensibility | A scarce asset the work could create · a credible route to control it · a reason the advantage could deepen or persist · time or cost for a capable rival to reproduce it · resistance to a different route to the same benefit |
+
+For each criterion give **2** for a specific, compelling case that addresses the main objection, **1** for a plausible case with a named unresolved assumption, or **0** for a concrete weakness or contrary evidence. Use **?** only when there is no basis to judge even the proposal. For example, a rival already selling the same unrestricted solution is contrary evidence (0). A costly qualification step without an estimate can be plausible (1). No information about replication at all is unknown (?). Lack of company validation alone is never a zero or a reason to abstain. Add the five marks on each axis. For unknowns show the possible interval, adding 0 to 2 per unknown, and identify the missing fact. Never average axes. Flag a fatal contradiction separately even if the total looks attractive.
+
+Show the five marks, total, confidence (low, medium or high), decisive source and what would change each score. Explain what separates it from 9. Report external precedent, company work, independent verification, commercial traction and rights separately where relevant. A paper can support the science while company performance remains open. A proposed licence can support a route to control without establishing ownership. Keep proof gaps visible even at 10. These are investor judgments, never probabilities.
+
+End with the smallest diligence decision that could reverse the call. Say what a negative or ambiguous result would mean.
 
 ## Optional demo with fictional data
 

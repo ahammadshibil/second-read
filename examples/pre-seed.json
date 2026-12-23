@@ -1,0 +1,10 @@
+{
+  "mode": "pre-seed",
+  "company": "Fictional thermal storage spinout",
+  "sources": {
+    "site": "Factory brief. The current electric heater runs through the peak tariff. Our cheapest qualifying storage alternative costs more to maintain than it saves. A 12% reduction in annual heat cost at equal uptime would justify switching.",
+    "paper": "University report. Insulation around a modular heat store reduced overnight losses in the published demonstrator. The study did not measure full plant economics.",
+    "team": "Pre-seed memo. Shift electricity purchases off peak by storing heat overnight. Removable insulation panels would reduce maintenance downtime. We expect lower maintenance cost than the sealed alternative at equal uptime, even on the same tariff. Extra joints could increase heat loss. No company prototype or sales.",
+    "access": "Supplier statement. Both incumbents can order the same panels for immediate delivery. The university drawing is public. The team intends to retain its own fitting records but has no exclusive supply arrangement."
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "case_id": "edcdf81fe0bacbf4",
+  "science": {
+    "points": [
+      2,
+      2,
+      1,
+      1,
+      2
+    ],
+    "confidence": "medium",
+    "reason": "The plant has a specific cost constraint. Storing heat changes when it pays for energy. The university supports insulation in general. Joint losses and the transfer to plant duty are open. Lower maintenance on the same tariff would separate panel effects from tariff savings.",
+    "proof": "One university demonstration. The team has no prototype. Net losses for removable panels are unknown.",
+    "next_check": "An independent comparison at equal uptime that retains heat under plant duty would strengthen the transfer case. If joint losses offset savings, pass on this design.",
+    "evidence": [
+      {
+        "source": "paper",
+        "quote": "Insulation around a modular heat store reduced overnight losses in the published demonstrator."
+      },
+      {
+        "source": "team",
+        "quote": "Extra joints could increase heat loss."
+      },
+      {
+        "source": "team",
+        "quote": "even on the same tariff."
+      }
+    ]
+  },
+  "differentiation": {
+    "points": [
+      2,
+      1,
+      2,
+      1,
+      1
+    ],
+    "confidence": "low",
+    "reason": "The best qualifying alternative loses its savings to maintenance. Easier access could shorten service, but other panel options remain unclear. The buyer has a threshold. The size of savings and integration costs are open.",
+    "proof": "The plant described the incumbent economics and its switching hurdle. No sales or comparison for this company are recorded.",
+    "next_check": "Compare full annual cost against the best qualifying alternative at equal uptime. Advance if savings exceed the plant hurdle, defer if maintenance records remain incomplete.",
+    "evidence": [
+      {
+        "source": "site",
+        "quote": "Our cheapest qualifying storage alternative costs more to maintain than it saves."
+      },
+      {
+        "source": "site",
+        "quote": "A 12% reduction in annual heat cost at equal uptime would justify switching."
+      },
+      {
+        "source": "team",
+        "quote": "Removable insulation panels would reduce maintenance downtime."
+      }
+    ]
+  },
+  "potential_defensibility": {
+    "points": [
+      1,
+      1,
+      1,
+      0,
+      0
+    ],
+    "confidence": "medium",
+    "reason": "Fitting history could become private know-how if retained and transferable. Competitors can buy the same components immediately and offer the same layout. There is no convincing reason they would need this team's records.",
+    "proof": "A supplier confirms open access to the panels. The team describes a plan to retain records. Their value and control remain open.",
+    "next_check": "Raise this score if fitting history prevents recurring costs that an experienced installer with public drawings cannot readily avoid. Drop the history thesis on parity.",
+    "evidence": [
+      {
+        "source": "access",
+        "quote": "Both incumbents can order the same panels for immediate delivery."
+      },
+      {
+        "source": "access",
+        "quote": "The university drawing is public."
+      },
+      {
+        "source": "access",
+        "quote": "The team intends to retain its own fitting records"
+      }
+    ]
+  }
+}

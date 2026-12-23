@@ -108,3 +108,47 @@ class ReviewTests(unittest.TestCase):
         self.assertEqual(status, 1)
         self.assertIn("1/3 files passed", output.getvalue())
         self.assertNotIn("Range", output.getvalue())
+
+
+class PreSeedTests(unittest.TestCase):
+    def setUp(self):
+        self.case = review.read(EXAMPLES / "pre-seed.json")
+        self.answer = review.read(EXAMPLES / "pre-seed-answer.json")
+        self.case_id, self.prompt = review.prepare(self.case)
+
+    def test_three_scores_from_marks(self):
+        self.assertIn(review.PRE_SEED.read_text(encoding="utf-8").strip(), self.prompt)
+        result = review.check(self.answer, self.case, self.case_id)
+        self.assertIn("Science | 8/10", result)
+        self.assertIn("Differentiation | 7/10", result)
+        self.assertIn("Potential defensibility | 3/10", result)
+        for key in review.AXES:
+            self.assertIn(self.answer[key]["proof"], result)
+
+    def test_unknown_and_adverse_are_different(self):
+        for last, expected in [(None, "6-8/10"), (0, "6/10"), (2, "8/10")]:
+            axis = self.answer["science"] | {"points": [2, 2, 1, 1, last]}
+            result = review.check(self.answer | {"science": axis}, self.case, self.case_id)
+            self.assertIn("Science | " + expected, result)
+            self.assertIn("Differentiation | 7/10", result)
+
+    def test_invalid_scorecards(self):
+        for key in review.AXES:
+            with self.assertRaises(ValueError):
+                review.check({k: v for k, v in self.answer.items() if k != key}, self.case, self.case_id)
+        for change in ({"points": [1]}, {"points": [1, 1, 1, True, 1]},
+                       {"points": [2, 2, -1, 1, 1]}, {"points": [0, 0, 3, 2, 2]},
+                       {"proof": " "}, {"reason": ""}, {"confidence": "certain"},
+                       {"next_check": None}, {"evidence": []},
+                       {"evidence": [{"source": "site", "quote": "Guaranteed savings"}]}):
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                row = self.answer["differentiation"] | change
+                review.check(self.answer | {"differentiation": row}, self.case, self.case_id)
+
+    def test_company_is_part_of_prompt_id(self):
+        other_id, _ = review.prepare(self.case | {"company": "Another team"})
+        with self.assertRaisesRegex(ValueError, "case ID"):
+            review.check(self.answer, self.case, other_id)
+        for change in ({"company": ""}, {"claim": "a single claim"}, {"metric": "percent"}):
+            with self.assertRaises(ValueError):
+                review.prepare(self.case | change)
