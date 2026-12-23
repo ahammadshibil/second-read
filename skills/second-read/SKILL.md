@@ -1,6 +1,6 @@
 ---
 name: second-read
-description: Run Second Read on a report, claim or decision, including deep-tech diligence and pre-seed company scoring. Check claims, trace sources, challenge decisions and verify quotes. Use when asked to run Second Read, apply all three skills or compare AI reviews.
+description: Run Second Read on a report, claim or decision, including deep-tech pre-seed and seed diligence. Check claims, trace sources, challenge decisions and verify quotes. Use when asked to run Second Read, apply all three skills or compare AI reviews.
 license: MIT
 ---
 
@@ -16,14 +16,14 @@ Read the three companion skills below. Paths are relative to this skill folder. 
 
 For deep-tech companies, scientific pitches and engineering investment memos, read [Deep-tech investment reviews](references/deep-tech.md) before applying those steps. Use it even when the request simply asks how differentiated a company is. Separate the science, the company's contribution and what this round could prove. Score only if requested.
 
-When scoring a pre-seed or formation-stage company, follow the [pre-seed scorecard](references/pre-seed.md). Use the three thesis scores even when company proof is missing. Reserve the deep-tech guide's current-evidence bands for demonstrated advantages. Keep them separate.
+For pre-seed and seed diligence, read [Should this round be funded?](references/round.md). For either stage use the [thesis scorecard](references/pre-seed.md) when scoring is requested. Keep the three thesis scores, current proof and the decision about this round separate. Identify the main hypothesis behind each score when the company combines an asset with a platform.
 
 ## Check the quotes
 
 When Python 3.10+ and file access are available, use the bundled harness for the decisive claim. Resolve `scripts/review.py` from this folder. Use temporary files in an authorized location and keep user data out of the skill folder.
 
 - For an existing case and answer files, run the second command with those files unchanged. Report failed checks and disagreements.
-- For a fresh pre-seed scorecard, use one company case with `"mode": "pre-seed"`, a `company` string and a `sources` map of IDs to original excerpts. Use the commands below to generate the prompt and validate your answer. Show the computed marks and separate proof in the review. Check any additional decisive factual claims individually.
+- For a fresh company scorecard use `"mode": "round"`, `"stage": "pre-seed"` or `"stage": "seed"`, a `company` string and a `sources` map of IDs to original excerpts. Include the team, budget and prior milestones where supplied. Show the round decision, computed marks and separate proof. Existing `"mode": "pre-seed"` cases still run without a stage field. Check additional decisive claims individually.
 - For a fresh review, make a case JSON object with a string `claim`, a `sources` map from stable IDs to original text, and optionally a `metric` string with units and direction. Preserve the source wording. Use one claim per case. For deep-tech diligence include `"mode": "deep-tech"` and the relevant context in the source excerpts. This checks one decisive claim within the wider investment review.
 - Run the first command. Use its printed instructions to produce your own JSON answer in the same session. Save that answer and run the second command. Substitute actual paths and quote paths with spaces.
 

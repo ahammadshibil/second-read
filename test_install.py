@@ -29,6 +29,9 @@ class InstallTests(unittest.TestCase):
         rubric = deep_tech.with_name("pre-seed.md").read_text(encoding="utf-8").strip()
         self.assertIn(rubric, guide)
         self.assertIn(rubric, (ROOT / "README.md").read_text(encoding="utf-8"))
+        round_guide = deep_tech.with_name("round.md").read_text(encoding="utf-8").strip()
+        self.assertIn(round_guide, guide)
+        self.assertIn(round_guide, (ROOT / "README.md").read_text(encoding="utf-8"))
         for skill in ("check-claim", "trace-provenance", "risk-inversion"):
             with self.subTest(skill=skill):
                 source = (ROOT / "skills" / skill / "SKILL.md").read_text(encoding="utf-8")
@@ -44,6 +47,8 @@ class InstallTests(unittest.TestCase):
                 self.assertIn("deep-tech-answer.json | contradicted", result.stdout)
                 self.assertIn("Potential defensibility | 3/10", result.stdout)
                 dest = self.project / folder
+                self.assertEqual((dest / "second-read/references/round.md").read_bytes(),
+                                 (ROOT / "skills/second-read/references/round.md").read_bytes())
                 self.assertEqual({f.parent.name for f in dest.glob("*/SKILL.md")},
                                  {"check-claim", "trace-provenance", "risk-inversion", "second-read"})
                 prompt = subprocess.check_output(

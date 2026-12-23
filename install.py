@@ -17,7 +17,7 @@ def install(destination):
     files = {Path(name, "SKILL.md"): ROOT / "skills" / name / "SKILL.md" for name in SKILLS}
     script = Path("second-read/scripts/review.py")
     files[script] = ROOT / "skills" / script
-    for name in ("deep-tech.md", "pre-seed.md"):
+    for name in ("deep-tech.md", "pre-seed.md", "round.md"):
         guide = Path("second-read/references", name)
         files[guide] = ROOT / "skills" / guide
     files[Path("second-read/LICENSE")] = ROOT / "LICENSE"

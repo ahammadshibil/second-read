@@ -11,7 +11,8 @@ Use all three skills from https://github.com/ahammadshibil/second-read in this c
 Check my claims against exact quotes and numbers, trace independent sources,
 and give the strongest counterargument and what would change the decision.
 For deep tech, trace the science to the product and the advantage the
-company controls. When scoring pre-seed companies, rate the science,
+company controls. For pre-seed and seed, explain what would justify
+funding this team now. When scoring, rate the science,
 differentiation and potential defensibility separately from current proof.
 If the link won't open, say so and use those steps. If I haven't shared
 anything to review yet, ask me for it.
@@ -44,7 +45,7 @@ Use https://github.com/ahammadshibil/second-read for deep-tech diligence.
 What is scientifically hard here? What has this team actually solved?
 Compare it with the best alternative. Separate technical differentiation,
 defensibility and adoption. What could this round prove that changes the deal?
-For pre-seed, score science, differentiation and potential defensibility
+For pre-seed or seed, judge the round, then score science, differentiation and potential defensibility
 out of 10 each. Show current evidence separately. If the link fails,
 apply those questions directly and explain your scoring assumptions.
 ```
@@ -71,6 +72,23 @@ A factory camera cuts exposure from 20 ms to 5 ms. The next best camera takes 6 
 [Fictional case](examples/deep-tech.json) · [Worked answer](examples/deep-tech-answer.json)
 
 </details>
+
+## Should this round be funded?
+
+For pre-seed and seed companies, give a stage-specific investment decision alongside any requested thesis scores. Lead with **advance to diligence**, **hold for a named fact**, or **pass on this round**. State the strongest objection to your own call. Separate diligence from a commitment to invest. A high thesis score cannot settle the decision.
+
+**At pre-seed**, ask which insight the founders earned through prior work, what recently made this opportunity possible, and why this team could learn something important before the next financing. Give credit for attributable lab, engineering or commercial work done before incorporation. Distinguish the founder's own contribution from the group's record and the company's right to use it. A credible route to access can support diligence before an agreement is signed.
+
+**At seed**, identify the hardest uncertainty that has actually changed since formation. Compare the initial prediction with what happened, including failures and decisions the team changed. A negative finding that eliminated an expensive route can be material progress. Ask which surviving risk blocks a partner, product or next financing and why funding that risk now makes sense. A first institutional seed may still fund basic feasibility. State what work or access justifies that size of commitment.
+
+In either case, answer four questions with specific evidence or mark the gap.
+
+1. **Why them, why now?** Name the accountable builder, relevant prior achievement, missing capability and whether a key collaborator is committed or only in discussion. Would another team with the same paper have the same starting point?
+2. **What business survives?** Identify the first user, their best alternative and the smallest valuable product or asset if the platform thesis fails. Explain how the company could retain value and grow beyond one project. Accept credible licensing, qualification or partnership paths before revenue.
+3. **What does the money buy?** Name one uncertainty, the dated decision it would change, the evidence a skeptical outsider would accept and the next funder or partner who would care. Compare time and all-in cost with runway and funds available where known. Separate requested funds from committed cash. Never infer a budget from another company's financing.
+4. **Why invest now or wait?** Name what waiting would save or cost, what has to be true before committing, what the cheque can legitimately fund and what can wait. Give specific advance, stop and inconclusive branches. If the same facts were pitched one stage earlier or later, explain what would change.
+
+Use the three scores for the underlying proposal at both stages. Changing the round label alone changes no marks. Identify the most consequential score disagreement or uncertainty. A key dependency that is demonstrably blocked can outweigh the scores. Unknown evidence warrants a question, never an invented failure.
 
 ## Pre-seed deep-tech scorecard
 
@@ -127,7 +145,7 @@ Only follow these installation steps when the user asks for a coding project ins
 | [Codex](https://learn.chatgpt.com/docs/build-skills), [Gemini CLI](https://geminicli.com/docs/cli/skills/) or [GitHub Copilot](https://docs.github.com/en/copilot/reference/customization-cheat-sheet) | `python -I "<checkout>/install.py" .agents/skills` |
 | [Claude Code](https://code.claude.com/docs/en/skills) | `python -I "<checkout>/install.py" .claude/skills` |
 
-3. The installer copies the three skills and the [Second Read command](skills/second-read/SKILL.md), including both investment guides, the harness, license and synthetic examples. It skips identical files and stops on conflicting files. Respect any conflict. Verify the first demo reports `3/3 files passed` and `Range 40`, and each investment example reports `1/1 files passed`.
+3. The installer copies the three skills and the [Second Read command](skills/second-read/SKILL.md), including the investment guides, the harness, license and synthetic examples. It skips identical files and stops on conflicting files. Respect any conflict. Verify the first demo reports `3/3 files passed` and `Range 40`, and each investment example reports `1/1 files passed`.
 4. Read the installed `second-read/SKILL.md` and its three companions directly so you can use them immediately. Apply them to the user's material or [the example](examples/case.json). For the example, explain how answer C can pass the quote check and still be wrong. Report the destination, checks actually run, and how to invoke the command. If the host caches its skill list, mention that a fresh session may be needed for discovery.
 
 **Limited access.** If you can write files but cannot run Python, copy the four folders under [skills/](skills/) together, preserving existing files. Copy `examples/` and `LICENSE` into the installed `second-read/` folder. Explain that the harness remains untested. If persistent installation is unavailable, use the in-chat review above.
@@ -175,6 +193,10 @@ python review.py examples/deep-tech.json examples/deep-tech-answer.json
 ```
 
 The ID changes with the case or prompt. It cannot authenticate a run or detect copied responses in different files. Check the reasoning, units, independence, and original documents yourself. Run the offline tests with `python -m unittest -v`.
+
+### Review a pre-seed or seed round offline
+
+Use the company example below. For a stage-specific decision, set `"mode": "round"` and add `"stage": "pre-seed"` or `"stage": "seed"`. Include the founders' prior work, access, original milestones, round terms and current progress in the source excerpts when available. The generated prompt asks for the financing decision separately from the scores. The checker verifies the fields and citations. Exercise judgment about the decision itself.
 
 ### Run a pre-seed scorecard offline
 

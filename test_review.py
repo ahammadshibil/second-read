@@ -152,3 +152,39 @@ class PreSeedTests(unittest.TestCase):
         for change in ({"company": ""}, {"claim": "a single claim"}, {"metric": "percent"}):
             with self.assertRaises(ValueError):
                 review.prepare(self.case | change)
+
+
+class RoundTests(unittest.TestCase):
+    def setUp(self):
+        self.case = review.read(EXAMPLES / "pre-seed.json") | {"mode": "round", "stage": "seed"}
+        self.case_id, _ = review.prepare(self.case)
+        self.decision = dict(call="hold", team="Builder unknown", business="Storage panels",
+                             milestone="Maintenance costs at equal uptime",
+                             timing="Wait for the comparison before financing expansion",
+                             evidence=[{"source": "team", "quote": "No company prototype or sales."}])
+        self.answer = review.read(EXAMPLES / "pre-seed-answer.json") | {
+            "case_id": self.case_id, "decision": self.decision}
+
+    def test_round_label_does_not_move_marks(self):
+        early = self.case | {"stage": "pre-seed"}
+        early_id, _ = review.prepare(early)
+        self.assertNotEqual(early_id, self.case_id)
+        with self.assertRaisesRegex(ValueError, "case ID"):
+            review.check(self.answer, early, early_id)
+        for case, key in [(early, early_id), (self.case, self.case_id)]:
+            output = review.check(self.answer | {"case_id": key}, case, key)
+            self.assertIn("Science | 8/10", output)
+            self.assertIn("Differentiation | 7/10", output)
+            self.assertIn("Potential defensibility | 3/10", output)
+            self.assertIn(case["stage"].capitalize() + " diligence | hold", output)
+
+    def test_stage_and_cited_decision_required(self):
+        for stage in ("growth", "", None):
+            with self.assertRaisesRegex(ValueError, "stage"):
+                review.prepare(self.case | {"stage": stage})
+        for change in ({"call": "buy"}, {"team": " "}, {"milestone": None},
+                       {"business": ""}, {"timing": 4}, {"evidence": []},
+                       {"evidence": [{"source": "team", "quote": "Fully funded"}]}):
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                review.check(self.answer | {"decision": self.decision | change},
+                             self.case, self.case_id)
