@@ -12,6 +12,37 @@ EXAMPLES = Path(__file__).parent / "examples"
 
 
 class BacktestTests(unittest.TestCase):
+    def test_separate_idea_team_and_access(self):
+        vote = dict(idea="yes", bet="yes", call="invest", offer="priced")
+        votes = {"a": vote, "b": vote | dict(call="pass"),
+                 "c": vote | dict(offer="missing", call="unpriced"),
+                 "d": vote | dict(offer="closed", call="pass"),
+                 "e": vote | dict(idea="unclear", bet="no", call="pass", offer="missing")}
+        history = dict(a="pass", b="invest", c="invest", d=None, e="pass")
+        with redirect_stdout(io.StringIO()) as report:
+            review.backtest(votes, history)
+        result = report.getvalue()
+        self.assertIn("Ideas yes 4/5 | teams yes 4/5 | invest 1/2 priced", result)
+        self.assertIn("Missing terms 2 | closed 1", result)
+        self.assertIn("Both invest 0 | both pass 0 | different 2 | excluded 3", result)
+        self.assertIn("Reviewer only 1 | committee only 1", result)
+
+    def test_no_priced_offers(self):
+        vote = dict(idea="yes", bet="yes", call="unpriced", offer="missing")
+        with redirect_stdout(io.StringIO()) as report:
+            review.backtest({"a": vote}, {"a": "invest"})
+        self.assertIn("no priced offers", report.getvalue())
+        self.assertIn("excluded 1", report.getvalue())
+
+    def test_inconsistent_entries_are_rejected(self):
+        vote = dict(idea="yes", bet="yes", call="invest", offer="priced")
+        for change in ({"bet": "no"}, {"offer": "closed"}, {"offer": "missing"},
+                       {"offer": "guessed"}, {"idea": "fund"}, {"call": "unpriced"}):
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                review.backtest({"a": vote | change}, {"a": "invest"})
+        with self.assertRaises(ValueError):
+            review.backtest({"a": "pass", "b": vote}, {"a": None, "b": "pass"})
+
     def test_compare_investment_votes(self):
         votes = {"a": "invest", "b": "unpriced", "c": "pass", "d": "pass", "e": "pass"}
         recorded = {"a": "invest", "b": "invest", "c": None, "d": "invest", "e": "pass"}

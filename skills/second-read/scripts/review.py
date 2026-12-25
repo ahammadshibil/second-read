@@ -301,20 +301,46 @@ def backtest(votes, committee):
     """Compare decisions on the same terms. Agreement is not a return."""
     if not votes or votes.keys() != committee.keys():
         raise ValueError("use the same nonempty set of round IDs in both files")
+    detailed = any(isinstance(vote, dict) for vote in votes.values())
     counts = Counter()
-    for key, call in votes.items():
+    for key, vote in votes.items():
+        call, available = vote, True
+        if detailed:
+            if not isinstance(vote, dict) or set(vote) != {"idea", "bet", "call", "offer"}:
+                raise ValueError(f"{key} needs idea, bet, call and offer for every entry")
+            idea, bet, call, offer = (vote[k] for k in ("idea", "bet", "call", "offer"))
+            if idea not in ("yes", "no", "unclear") or bet not in ("yes", "no"):
+                raise ValueError(f"{key} needs an idea verdict and a founding vote")
+            if offer not in ("priced", "missing", "closed"):
+                raise ValueError(f"{key} needs priced, missing or closed")
+            available = offer == "priced"
+            if (bet == "no" and call != "pass") or (call == "invest" and not available) or (
+                    call == "unpriced" and offer != "missing"):
+                raise ValueError(f"{key} inconsistent founding vote, cheque or offer")
+            counts["ideas"] += idea == "yes"
+            counts["teams"] += bet == "yes"
+            counts["bids"] += call == "invest"
+            counts[offer] += 1
         recorded = committee[key]
         if call not in ("invest", "pass", "unpriced") or recorded not in ("invest", "pass", None):
             raise ValueError(f"{key} needs invest/pass, unpriced for no offer or null for unknown history")
-        if call == "unpriced" or recorded is None:
+        if not available or call == "unpriced" or recorded is None:
             counts["excluded"] += 1
         elif call == recorded:
             counts[call] += 1
         else:
             counts["different"] += 1
-        print(f"{key} | reviewer {call} | committee {recorded or 'unknown'}")
+            counts["reviewer" if call == "invest" else "committee"] += 1
+        context = f" | idea {idea} | team {bet} | {offer}" if detailed else ""
+        print(f"{key}{context} | reviewer {call} | committee {recorded or 'unknown'}")
+    if detailed:
+        bids = f"invest {counts['bids']}/{counts['priced']} priced" if counts['priced'] else "no priced offers"
+        print(f"Ideas yes {counts['ideas']}/{len(votes)} | teams yes {counts['teams']}/{len(votes)} | "
+              f"{bids}")
+        print(f"Missing terms {counts['missing']} | closed {counts['closed']}")
     print(f"Both invest {counts['invest']} | both pass {counts['pass']} | "
           f"different {counts['different']} | excluded {counts['excluded']}")
+    print(f"Reviewer only {counts['reviewer']} | committee only {counts['committee']}")
     print("Committee agreement only. Realized returns require separate cash flow records.")
 
 
