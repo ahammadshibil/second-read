@@ -12,8 +12,8 @@ Check my claims against exact quotes and numbers, trace independent sources,
 and give the strongest counterargument and what would change the decision.
 For deep tech, trace the science to the product and the advantage the
 company controls. Apply the sector guidance to what the customer buys.
-For pre-seed and seed, explain what would justify
-funding this team now. What does the first result prove about the bigger bet?
+For pre-seed and seed, vote yes or no on backing the team at entry.
+Would you write the cheque at the offered price? What would reverse the vote?
 Score each distinct thesis on science, differentiation and potential
 defensibility when requested. Report current proof separately.
 If the link won't open, say so and use those steps. If I haven't shared
@@ -40,14 +40,17 @@ Return one short review. If the user supplies multiple answers, check their quot
 
 ## Deep-tech investing
 
-**For a historical review**, give the chat only the original investment materials first. Keep later reports in a separate file until the calls are saved.
+**For a historical investment review**, start with the original offer, memo and meeting notes. Keep later reports separate until you save the votes.
 
 ```text
 Use Second Read at https://github.com/ahammadshibil/second-read.
-What would be worth funding even if the team is late? How could I lose
-money even if it delivers? Record one dated milestone per company, its
-probability and what evidence counts. Stop before opening later reports.
-When I add follow-up, score the frozen calls and show any missing outcomes.
+Would you have backed the founders at pre-seed? Vote yes or no using only
+what was knowable then. Would you invest at these terms? Name the cheque,
+retained ownership and upside after dilution. Flag any missing offer.
+What could make this a great investment even if the first plan is late?
+What would make you pass even if the science works? Record each decision
+before opening later reports. Compare with actual decisions and returns
+separately. Never use deadline accuracy to grade the investment.
 ```
 
 Paste this with a deck, research note or investment memo in a chat that can read links.
@@ -59,7 +62,7 @@ Use the sector guidance. Identify the evidence that belongs to each product
 and what could still fail between today's result and the buyer's decision.
 Compare it with the best alternative. Separate technical differentiation,
 defensibility and adoption. What could this round prove that changes the deal?
-For pre-seed or seed, judge the round, then score science, differentiation and potential defensibility
+For pre-seed or seed, vote on the team and the cheque separately, then score science, differentiation and potential defensibility
 out of 10 each. Show current evidence separately. If the link fails,
 apply those questions directly and explain your scoring assumptions.
 ```
@@ -127,13 +130,27 @@ Read the examples below as investor questions. The links explain methods and dis
 
 **Conclude with one immediate funding decision and a separate verdict for each material bet.** State what failure would invalidate the mechanism, what would change the engineering plan and what could leave a viable product with weak economics. Pick the earliest decisive record or outside judgment. A later qualification can wait when this round buys feasibility.
 
-## Should this round be funded?
+## Should we have invested at pre-seed?
 
-For pre-seed and seed, lead with **advance to diligence**, **hold for a named fact** or **pass on this round**. Advancing opens diligence. Give the strongest reason to back the team now and the strongest objection. Use only evidence available at the decision date. These questions draw on [Deeptech in First Principles](https://ahammadshibil.com/book/), especially chapters 6–10, 12 and 13.
+Answer at entry, before scores. Make a decision with the evidence an investor could then obtain. These questions draw on [Deeptech in First Principles](https://ahammadshibil.com/book/), especially chapters 6–10, 12 and 13.
 
-At **pre-seed**, a founder's prior work can justify buying the first answer. At **seed**, reconstruct a prediction, what happened and the expensive choice it changed. Eliminating a route can count. A first institutional seed may still buy feasibility. Judge the work already financed and the next use of funds. Changing the stage label alone changes no thesis marks.
+**Would I back this team to pursue this idea? Yes or no.** Give the reason, confidence, strongest objection and the one fact that would reverse your vote. A thin file can mean “no on this record” with low confidence. Distinguish that from contrary evidence. Never substitute a diligence status or the probability of hitting a deadline.
 
-Answer these six questions. In a short review, keep the decision clear enough to finish this sentence. “Investigate ___ against ___ first. Success would settle ___ and still leave ___ open.”
+**Would I write the cheque?** Say **invest** or **pass** at the actual terms. A negative founding vote, denied access or a binding financing gap means **pass** even if price is missing. For a positive vote without an offer, say **unpriced**, give the terms you would seek and identify whose permission is needed. Never count that as an investment. A good company can be too expensive or closed to outside capital. For a company formed inside another institution, identify who owns the work and which entity could have issued equity.
+
+**Why buy in now?** State what the investor must believe that a reasonable skeptic would dispute. Work forward from a fact unique to this team. Show how it could change a buyer's economics, how the company would keep a share and how large that first business could become. Compare buying now with waiting for evidence or funding the strongest alternative. Name the risk worth taking with this cheque, the loss if wrong and the risk you refuse to finance. A credible route to a large payoff can justify a low chance of success. Explain why the upside is plausible before giving it weight.
+
+### Price the investment
+
+Use actual terms where available. Calculate the initial stake from cheque divided by post-money for simple primary equity. Reconcile the summary with the detailed round, option pool, optional tranches and cost to maintain ownership. When terms conflict, calculate each plausible case. State which one you would accept, with a specific limit. Do not blend incompatible terms or treat the best figure as agreed. Show gross proceeds at a defensible exit and at a downside exit. Divide required proceeds by the retained stake to find the necessary exit equity value. Separate fund contribution from return on total invested capital. If the fund supplies a hurdle, use it. Otherwise give the sensitivity and leave the hurdle open.
+
+Check the closest exit against what the buyer acquired. Who paid for the infrastructure and who owns the customer relationship? A service on rented capacity can have very different capital needs from the network it runs on. A financing valuation is a paper mark. Where possible show the highest price the supported upside can justify. State any assumptions about preferences, reserves, currency and timing that affect the answer. Keep hypothetical terms separate from actual offers.
+
+### What makes the founding bet worth taking?
+
+At **pre-seed**, a founder's prior work can justify buying the first answer. Look for a costly choice, speed of learning between meetings and which missing people the founders persuaded to join. Separate what this round funds from later capital. A credible result that could attract the next investor can be sufficient. Identify that investor's reason to care and the specific risk retired. Require the full downstream budget now only if there is no meaningful intermediate decision. Price a staged yes with a concrete closing condition. Never assume the condition has been met. Trace the hard thing they already know, why it matters now and who can use the next result. A tiny existing market, no revenue, no independent replication and a long development cycle are common at formation. Identify the change that could create demand and the specific evidence against it. At **seed**, reconstruct a prediction, what happened and the expensive choice it changed. Eliminating a route can count. A first institutional seed may still buy feasibility. Changing the stage label alone changes no thesis marks.
+
+Use these questions to support the vote. Give only the decisive details in a short review.
 
 1. **Team.** Which part of the knowledge is new and which part only comes from living with failures? Name the builder who saw a constraint firsthand, the decision that changed and the mistake another well-funded team could repeat. Separate institutional results, adviser interest and committed access. Which judgment must stay inside the company? Who owns it today?
 2. **Opening.** Remove the category name. What changed in nature, supply, cost or the user's priorities? Compare with the strongest alternative at adoption, including waiting or an incumbent bundling the feature. What improvement pays for integration, failure risk and switching? State assumptions. A local mission can supply a demanding first user. Ask which other buyer would accept that record.
@@ -144,23 +161,16 @@ Answer these six questions. In a short review, keep the decision clear enough to
    Match evidence to the precise claim. A technical result, performance in context, outside sign-off, repeat production, demand after use, profitable delivery and an advantage on the next job can arrive in different orders. Name the specific unit that passed and the decision it unlocked. A purchase before use can fund development. A fresh choice after use answers a different question. Price the saleable unit after losses, service burdens and working capital. For a licence, identify exactly what transfers.
 6. **Timing.** Separate the fact required before a cheque, what this round buys and what can wait. Trace dependencies through outside queues. Compare the date and full cost of the decision with committed cash and access. Move the slowest dependency back one realistic cycle. Who covers that gap and what stops if they decline? Explain when a grant, customer or partner can carry the risk more cheaply. Show how the result changes the next financing option, the cost of waiting and the adjacent stage's decision. Pass on an unreachable plan without a credible alternative. Ask for missing terms.
 
-**Give two separate judgments.** Which expensive decision is worth buying now? How likely is the announced milestone on schedule, if asked? Try both reversals before recommending a cheque.
-
-- **Late and still valuable.** What scarce capability or bargaining position can the team keep building during a delay? Name the evidence it still needs, a cheaper way to buy that evidence and what waiting would forfeit. If the delay exhausts cash or access, explain why the opportunity may survive in someone else's hands.
-- **On time and still a bad investment.** Suppose the target is met. Who can take the value, what cost scales with every deployment, or what permission expires? If the buyer can take the result and start over elsewhere, say what the company still owns.
-
-State which case changes the call. Give one observable reason to stop funding. A patient investor still needs a deadline for learning. Where fund size and ownership are supplied, work back from the required proceeds using ownership **after** dilution. State what the first business could support alone before counting the larger opportunity. Leave missing terms open.
+Try both reversals. If delivery slips, name what the company still owns, who pays for the delay and whether waiting would lose access. If delivery succeeds, explain how a partner, incumbent or recurring deployment cost could still take most of the value.
 
 **Before scoring**, show how a true scientific result could leave this company with little value. Check original records before declaring a fact unknown. Credit a prediction stated or directly implied by the proposal. A test invented by the reviewer earns no marks. Score each material thesis separately and identify which one drives the round. Keep current proof separate. Update only the axis affected by a new fact. A licence can support demand for an asset while the next program's economics remain open.
 
-### Replay a decision
+### Replay an investment decision
 
-When asked to backtest, separate the quality of the opportunity from the chance of a dated event. Never convert a thesis score into a probability. A cheap milestone can be likely and almost irrelevant to the investment.
-
-- Before seeing outcomes, fix the cohort, cutoffs, comparison method and a reserved group. Include stalled and contrary cases. Strip names, investors and retrospective language. Keep a dated source for every input. If the cases are famous, disclose possible hindsight.
-- Save one row per call with the exact object, event, threshold, judge, deadline, probability if requested, strongest contrary fact and implication for the round. State the shortest sufficient route and the dependency most likely to slip. Check whether a second route really counts. Do two announced attempts share the same obstacle? For sales, reconstruct what must be delivered and recognized by the fiscal cutoff. Flag missing records upfront and name the one that would resolve the call.
-- Open follow-up only after saving the calls. Record **yes**, **no** or **unknown** with dated evidence. Distinguish an explicit delay from silence. Keep a reported event separate from independent confirmation. If a component passed on another party's system, apply the original wording and show the narrower interpretation too. Preserve the original target when a company pivots.
-- Compare the old and revised calls on the same resolved cases. Show misses, unknowns and whether missing outcomes could reverse the conclusion. For probabilities, average (probability as a fraction minus the 0 or 1 outcome) squared. Lower is better. Compare with a simple baseline. Revise on development cases, freeze the change, then open the reserved group once. Report a failed comparison candidly. A milestone test supports no claim about investment returns.
+- Freeze the investment date, stage, mandate, comparable cases and selection rule before revealing outcomes. Check the document version and meeting notes available then. Use the actual first offer or a clearly dated formation reconstruction. Exclude later products, contracts, fundraising, reputations and pivots. A first cheque at seed is a seed case. Skip an impossible comparison and explain why.
+- Include actual passed deals when available. Mask names and recommendations. Give each reader the same evidence. Save the founding vote, cheque call, price, decisive premise, strongest countercase and reversal. With limited capital, say which opportunity displaces which and why. Test whether the same idea at a worse price or without the critical rights changes the cheque decision.
+- Reveal the historical decision separately. Agreement measures how closely a reader matches that investor. To assess returns, use verified cost, ownership, follow-ons, proceeds and a common cutoff. Show losses, forgone investments, paper marks and unknowns separately. Keep unpriced cases outside executed-deal counts. A list of famous winners cannot establish selection accuracy.
+- Explain each disagreement. Distinguish a poor entry decision from a sound bet that lost, or an unexpected later pivot. Change the rule on development cases, then test new ones. Disclose hindsight and source gaps. Evaluate deadline forecasts only at the user's explicit request, in a separate exercise.
 
 ## Pre-seed deep-tech scorecard
 
@@ -268,19 +278,31 @@ python review.py examples/deep-tech.json examples/deep-tech-answer.json
 
 The ID changes with the case or prompt. It cannot authenticate a run or detect copied responses in different files. Check the reasoning, units, independence, and original documents yourself. Run the offline tests with `python -m unittest -v`.
 
-### Compare forecasts offline
+### Replay investment votes offline
+
+Record a dated decision per opportunity before opening later files. To compare with a committee's actual votes, use event IDs tied to the specific company, round and date. For example, save `{"A":"invest","B":"pass","C":"unpriced"}` and compare with `{"A":"invest","B":"invest","C":null}`. Use null for an unknown historical vote. Keep unpriced cases visible. A record of funded deals alone leaves false positives untested.
+
+```sh
+python review.py --backtest votes.json committee.json
+```
+
+This reports agreement and disagreements. It cannot establish which investment performed better. Preserve the dated terms and thesis alongside the votes. Evaluate returns against cash flows separately.
+
+### Compare deadline forecasts only when requested
 
 Save both sets of forecasts before gathering the outcomes. Use the same event IDs in all three JSON objects. Keep the original wording, cutoff and supporting records next to the files. For example, compare `{"A": 50, "B": 60}` with `{"A": 80, "B": 40}` against `{"A": 1, "B": null}`. Use whole percentages and outcomes of 1 for yes, 0 for no and null for unknown.
 
 ```sh
-python review.py --backtest before.json after.json outcomes.json
+python review.py --forecast before.json after.json outcomes.json
 ```
 
 The example improves from 0.25 to 0.04 on A. B could reverse the result. The command reports the range across every possible resolution of missing events. It checks arithmetic and paired IDs. The reviewer must verify dates, comparable definitions and outcome evidence.
 
 ### Review a pre-seed or seed round offline
 
-Both company modes ask for two top-level text fields before the marks. Use `comparison` for the product, buyer, alternative and unit of value. Use `limit` for what the evidence supports and where it could fail to transfer. The guide is included in the prompt. No network access is needed. Regenerate prior deep-tech, pre-seed and round answers when the prompt changes.
+For just the investment vote, use `"mode": "round"` with `"scores": false`. Otherwise round mode includes the three scores. The decision requires a founding vote (`yes` or `no`), cheque call (`invest`, `pass` or `unpriced`), entry context, economics and reversal. A negative founding vote means pass. Regenerate old round answers. A prior invitation to diligence cannot be converted into an investment vote.
+
+When scoring, both company modes ask for two top-level text fields before the marks. Use `comparison` for the product, buyer, alternative and unit of value. Use `limit` for what the evidence supports and where it could fail to transfer. The guide is included in the prompt. No network access is needed. Regenerate prior deep-tech, pre-seed and round answers when the prompt changes.
 
 Use the company example below. For a stage-specific decision, set `"mode": "round"` and add `"stage": "pre-seed"` or `"stage": "seed"`. Include the founders' prior work, access, original milestones, round terms and current progress in the source excerpts when available. The generated prompt asks for the financing decision separately from the scores. The checker verifies the fields and citations. Exercise judgment about the decision itself.
 

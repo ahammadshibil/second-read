@@ -12,16 +12,31 @@ EXAMPLES = Path(__file__).parent / "examples"
 
 
 class BacktestTests(unittest.TestCase):
+    def test_compare_investment_votes(self):
+        votes = {"a": "invest", "b": "unpriced", "c": "pass", "d": "pass", "e": "pass"}
+        recorded = {"a": "invest", "b": "invest", "c": None, "d": "invest", "e": "pass"}
+        with redirect_stdout(io.StringIO()) as report:
+            review.backtest(votes, recorded)
+        self.assertIn("d | reviewer pass | committee invest", report.getvalue())
+        self.assertIn("Both invest 1 | both pass 1 | different 1 | excluded 2", report.getvalue())
+
+    def test_mismatched_or_invalid_votes(self):
+        for votes, recorded in [({"a": "pass"}, {"b": "invest"}),
+                                ({"a": "advance"}, {"a": "invest"}),
+                                ({"a": "pass"}, {"a": 0})]:
+            with self.assertRaises(ValueError):
+                review.backtest(votes, recorded)
+
     def test_paired_and_missing(self):
         with redirect_stdout(io.StringIO()) as report:
-            review.backtest({"a": 50, "b": 0}, {"b": 100, "a": 80}, {"a": 1, "b": None})
+            review.forecast({"a": 50, "b": 0}, {"b": 100, "a": 80}, {"a": 1, "b": None})
         self.assertIn("Resolved 1/2 | unknown IDs: b", report.getvalue())
         self.assertIn("before 0.25000 | after 0.04000", report.getvalue())
         self.assertIn("-0.60500 to +0.39500", report.getvalue())
 
     def test_no_resolved_events(self):
         with redirect_stdout(io.StringIO()) as report:
-            review.backtest({"a": 60}, {"a": 20}, {"a": None})
+            review.forecast({"a": 60}, {"a": 20}, {"a": None})
         self.assertNotIn("Brier", report.getvalue())
         self.assertIn("-0.32000 to +0.48000", report.getvalue())
 
@@ -29,7 +44,7 @@ class BacktestTests(unittest.TestCase):
         for changed, outcome in [({"b": 50}, 0), ({"a": True}, 1), ({"a": 101}, 0),
                                  ({"a": 30}, False), ({"a": 30}, "unknown")]:
             with self.assertRaises(ValueError):
-                review.backtest({"a": 50}, changed, {"a": outcome})
+                review.forecast({"a": 50}, changed, {"a": outcome})
 
 
 class ReviewTests(unittest.TestCase):
@@ -192,7 +207,10 @@ class RoundTests(unittest.TestCase):
     def setUp(self):
         self.case = review.read(EXAMPLES / "pre-seed.json") | {"mode": "round", "stage": "seed"}
         self.case_id, _ = review.prepare(self.case)
-        self.decision = dict(call="hold", team="Builder unknown", business="Storage panels",
+        self.decision = dict(bet="yes", call="unpriced", entry="Seed proposal, undated",
+                             price="Need the offer and capital to reach a plant decision",
+                             reversal="Pass if joint losses erase the savings",
+                             team="Builder unknown", business="Storage panels",
                              opening="Factory requires 12% savings at equal uptime",
                              bridge="Panel access alone leaves rivals free to copy",
                              milestone="Maintenance costs at equal uptime",
@@ -212,7 +230,23 @@ class RoundTests(unittest.TestCase):
             self.assertIn("Science | 8/10", output)
             self.assertIn("Differentiation | 7/10", output)
             self.assertIn("Potential defensibility | 3/10", output)
-            self.assertIn(case["stage"].capitalize() + " diligence | hold", output)
+            self.assertIn(case["stage"].capitalize() + " | Back the bet: yes | Cheque: unpriced", output)
+
+    def test_investment_without_scores(self):
+        case = self.case | {"scores": False, "stage": "pre-seed"}
+        key, prompt = review.prepare(case)
+        self.assertIn("Omit scores and forecasts", prompt)
+        self.assertNotIn("Pre-seed deep-tech scorecard", prompt)
+        self.assertNotIn("Include one object per axis", prompt)
+        for bet, call in [("yes", "invest"), ("yes", "pass"), ("yes", "unpriced"), ("no", "pass")]:
+            answer = {"case_id": key, "decision": self.decision | {"bet": bet, "call": call}}
+            result = review.check(answer, case, key)
+            self.assertIn(f"Back the bet: {bet} | Cheque: {call}", result)
+            self.assertNotIn("/10", result)
+        with self.assertRaises(ValueError):
+            review.prepare(case | {"scores": 0})
+        with self.assertRaises(ValueError):
+            review.check(answer | {"science": {}}, case, key)
 
     def test_answers_are_thesis_specific(self):
         component = self.case | {"thesis": "Replaceable panel"}
@@ -234,7 +268,9 @@ class RoundTests(unittest.TestCase):
         for stage in ("growth", "", None):
             with self.assertRaisesRegex(ValueError, "stage"):
                 review.prepare(self.case | {"stage": stage})
-        for change in ({"call": "buy"}, {"team": " "}, {"milestone": None},
+        for change in ({"call": "advance"}, {"call": "hold"}, {"bet": "maybe"},
+                       {"bet": "no", "call": "invest"}, {"bet": "no", "call": "unpriced"},
+                       {"price": ""}, {"reversal": ""}, {"entry": ""}, {"team": " "}, {"milestone": None},
                        {"opening": ""}, {"bridge": None}, {"business": ""}, {"timing": 4}, {"evidence": []},
                        {"evidence": [{"source": "team", "quote": "Fully funded"}]}):
             with self.subTest(change=change), self.assertRaises(ValueError):
