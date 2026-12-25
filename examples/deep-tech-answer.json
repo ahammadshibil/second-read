@@ -1,5 +1,5 @@
 {
-  "case_id": "7ff35b9e0cc189d4",
+  "case_id": "468803a32984d58c",
   "verdict": "contradicted",
   "reason": "Exposure is 20 / 5 = 4 times as fast. With 80 ms fixed handling, throughput scales as the inverse of total time. The model gives 100 / 85 = 1.176 times installed throughput. Even instantaneous exposure caps that ratio at 100 / 80 = 1.25. Actual production performance remains unmeasured.",
   "evidence": [

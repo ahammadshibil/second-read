@@ -165,7 +165,7 @@ class PreSeedTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "comparison and limit"):
                 review.check(self.answer | {field: " "}, self.case, self.case_id)
 
-    def test_three_scores_from_marks(self):
+    def test_other_three_scores_from_marks(self):
         self.assertIn(review.PRE_SEED.read_text(encoding="utf-8").strip(), self.prompt)
         result = review.check(self.answer, self.case, self.case_id)
         self.assertIn("Science | 8/10", result)
@@ -173,6 +173,20 @@ class PreSeedTests(unittest.TestCase):
         self.assertIn("Potential defensibility | 3/10", result)
         for key in review.AXES:
             self.assertIn(self.answer[key]["proof"], result)
+
+    def test_idea_leads_and_needs_its_own_basis(self):
+        result = review.check(self.answer, self.case, self.case_id)
+        self.assertLess(result.index("Ambition | 6/10"), result.index("Comparison |"))
+        uncertain = self.answer["idea"] | {"points": [2, 2, 1, None, 1], "verdict": "unclear"}
+        result = review.check(self.answer | {"idea": uncertain}, self.case, self.case_id)
+        self.assertIn("Ambition | 6-8/10", result)
+        self.assertIn("Science | 8/10", result)
+        for change in ({"verdict": "invest"}, {"insight": " "}, {"change": None},
+                       {"value": ""}, {"ceiling": ""}, {"evidence": []},
+                       {"points": [2] * 4}, {"confidence": "certain"},
+                       {"evidence": [{"source": "team", "quote": "Infinite savings"}]}):
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                review.check(self.answer | {"idea": self.answer["idea"] | change}, self.case, self.case_id)
 
     def test_unknown_and_adverse_are_different(self):
         for last, expected in [(None, "6-8/10"), (0, "6/10"), (2, "8/10")]:
@@ -239,14 +253,29 @@ class RoundTests(unittest.TestCase):
         self.assertNotIn("Pre-seed deep-tech scorecard", prompt)
         self.assertNotIn("Include one object per axis", prompt)
         for bet, call in [("yes", "invest"), ("yes", "pass"), ("yes", "unpriced"), ("no", "pass")]:
-            answer = {"case_id": key, "decision": self.decision | {"bet": bet, "call": call}}
+            idea = {k: v for k, v in self.answer["idea"].items() if k != "points"}
+            answer = {"case_id": key, "idea": idea, "decision": self.decision | {"bet": bet, "call": call}}
             result = review.check(answer, case, key)
             self.assertIn(f"Back the bet: {bet} | Cheque: {call}", result)
+            self.assertIn("Worth pursuing: yes", result)
             self.assertNotIn("/10", result)
+        with self.assertRaises(ValueError):
+            review.check(answer | {"idea": self.answer["idea"]}, case, key)
+        with self.assertRaises(ValueError):
+            review.check({"case_id": key, "decision": self.decision}, case, key)
         with self.assertRaises(ValueError):
             review.prepare(case | {"scores": 0})
         with self.assertRaises(ValueError):
             review.check(answer | {"science": {}}, case, key)
+
+    def test_same_idea_survives_a_price_pass(self):
+        self.assertIn("idea", self.answer)
+        for call, price in (("invest", "Affordable"), ("pass", "Too expensive")):
+            decision = self.decision | {"call": call, "price": price}
+            result = review.check(self.answer | {"decision": decision}, self.case, self.case_id)
+            self.assertLess(result.index("Ambition | 6/10"), result.index("Cheque: " + call))
+            self.assertIn(self.answer["idea"]["value"], result)
+            self.assertIn(price, result)
 
     def test_answers_are_thesis_specific(self):
         component = self.case | {"thesis": "Replaceable panel"}

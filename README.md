@@ -12,9 +12,11 @@ Check my claims against exact quotes and numbers, trace independent sources,
 and give the strongest counterargument and what would change the decision.
 For deep tech, trace the science to the product and the advantage the
 company controls. Apply the sector guidance to what the customer buys.
-For pre-seed and seed, vote yes or no on backing the team at entry.
+For pre-seed and seed, judge the idea first. What becomes possible if the
+breakthrough works, who benefits, and how much? Is it worth pursuing?
+Then vote yes or no on backing this team at entry.
 Would you write the cheque at the offered price? What would reverse the vote?
-Score each distinct thesis on science, differentiation and potential
+Score each distinct thesis on ambition, science, differentiation and potential
 defensibility when requested. Report current proof separately.
 If the link won't open, say so and use those steps. If I haven't shared
 anything to review yet, ask me for it.
@@ -44,6 +46,8 @@ Return one short review. If the user supplies multiple answers, check their quot
 
 ```text
 Use Second Read at https://github.com/ahammadshibil/second-read.
+First judge the idea. What would the best alternative still leave impossible?
+Give the upside before opening the team, traction and financing records.
 Would you have backed the founders at pre-seed? Vote yes or no using only
 what was knowable then. Would you invest at these terms? Name the cheque,
 retained ownership and upside after dilution. Flag any missing offer.
@@ -57,19 +61,22 @@ Paste this with a deck, research note or investment memo in a chat that can read
 
 ```text
 Use https://github.com/ahammadshibil/second-read for deep-tech diligence.
+What assumption could be wrong? If the advance works, what would change
+for users even if the company captured little of that value?
 What is scientifically hard here? What has this team actually solved?
 Use the sector guidance. Identify the evidence that belongs to each product
 and what could still fail between today's result and the buyer's decision.
 Compare it with the best alternative. Separate technical differentiation,
 defensibility and adoption. What could this round prove that changes the deal?
-For pre-seed or seed, vote on the team and the cheque separately, then score science, differentiation and potential defensibility
+For pre-seed or seed, judge the idea, team and cheque separately.
+Score ambition, science, differentiation and potential defensibility
 out of 10 each. Show current evidence separately. If the link fails,
 apply those questions directly and explain your scoring assumptions.
 ```
 
 For a science or engineering company, use the [deep-tech guide](skills/second-read/references/deep-tech.md) and [sector guidance](skills/second-read/references/sectors.md). If only this page opens, use the rules and sector guidance below.
 
-- Start with the founders’ strongest thesis. Locate the bottleneck and trace the mechanism from measured signal to system performance to buyer value. Show where the evidence ends. Calculate the system limit when possible. Compare with the closest credible alternative at matched quality, scale and cost.
+- Lead with the idea. Compare the world with the breakthrough to the world with the best improving alternative. Name the new capability, the size of the benefit and the next constraint. Then assess the mechanism, the team and who could capture the value.
 - Credit specific scientific and engineering advances. Separate external papers, earlier lab work, company results and independent repeats. Distinguish repeated readings of one sample from variation across units and production lots. Identify a result that would distinguish the mechanism from its strongest rival explanation.
 - Check whether the company controls the advantage, what a rival could bypass and whether learning improves a later decision under comparable conditions.
 - Judge technical differentiation, defensibility and adoption separately. Missing sales cannot erase technical progress. Score only on request. Respect a supplied rubric. For **demonstrated advantages** use **unrated** for missing evidence, **0–2** for demonstrated parity or blocked access, **3–5** for a limited comparative result or partial barrier, **6–8** for repeated relevant wins or credible control, and **9–10** for independent system proof or a durable barrier tested against a rival. Give the basis and confidence for each axis.
@@ -94,7 +101,7 @@ A factory camera cuts exposure from 20 ms to 5 ms. The next best camera takes 6 
 
 Choose by **what the investor is buying**. A research instrument, a medicine and the right to license a discovery can come from the same lab. Each has a different buyer, alternative and reason to fail. Use only the relevant sections. Review separate bets separately. If none fits, identify the closest domain standard and the specialist question still open.
 
-Before any score, give a short account of **what was observed, what it supports, what remains open and who can decide next**. Name the unit of evidence and the unit the customer pays for. Explain the scientific or engineering constraint between them. For a comparison across sectors, match the uncertainty the first cheque buys. Equal marks for different mechanisms do not establish equal maturity or risk. Attribute each result to the party that earned it. Explain what the company adds beyond an accessible paper or component. Where numbers allow, show the denominator and the implied buyer metric, including losses.
+Before scoring the science or the company, give a short account of **what was observed, what it supports, what remains open and who can decide next**. Name the unit of evidence and the unit the customer pays for. Explain the scientific or engineering constraint between them. For a comparison across sectors, match the uncertainty the first cheque buys. Equal marks for different mechanisms do not establish equal maturity or risk. Attribute each result to the party that earned it. Explain what the company adds beyond an accessible paper or component. Where numbers allow, show the denominator and the implied buyer metric, including losses.
 
 Read the examples below as investor questions. The links explain methods and distinctions. They supply no evidence about the company. Use the information in the case, respect its cutoff and label any assumptions. A missing later milestone can be precisely what this round should fund.
 
@@ -132,61 +139,71 @@ Read the examples below as investor questions. The links explain methods and dis
 
 ## Should we have invested at pre-seed?
 
-Answer at entry, before scores. Make a decision with the evidence an investor could then obtain. These questions draw on [Deeptech in First Principles](https://ahammadshibil.com/book/), especially chapters 6–10, 12 and 13.
+Use only evidence available at entry. Make three separate judgments in order. These questions draw on [Deeptech in First Principles](https://ahammadshibil.com/book/), especially [The Two Frontiers](https://ahammadshibil.com/book/chapter-2/) and [The Product That Builds the Next Product](https://ahammadshibil.com/book/chapter-9/).
 
-**Would I back this team to pursue this idea? Yes or no.** Give the reason, confidence, strongest objection and the one fact that would reverse your vote. A thin file can mean “no on this record” with low confidence. Distinguish that from contrary evidence. Never substitute a diligence status or the probability of hitting a deadline.
+### 1. Is the idea worth pursuing?
 
-**Would I write the cheque?** Say **invest** or **pass** at the actual terms. A negative founding vote, denied access or a binding financing gap means **pass** even if price is missing. For a positive vote without an offer, say **unpriced**, give the terms you would seek and identify whose permission is needed. Never count that as an investment. A good company can be too expensive or closed to outside capital. For a company formed inside another institution, identify who owns the work and which entity could have issued equity.
+Answer **yes, no or unclear** before considering the team, patents, traction, schedule or price. Spend the opening paragraph on the strongest version of the idea. Imagine competent builders. Grant only the proposed breakthrough. Keep the rest of the world realistic. If the records are separable, write down the idea verdict from the technical proposal and user context first. Revisit it only when later material changes the premise or its consequences. Disclose when you already know the outcome.
 
-**Why buy in now?** State what the investor must believe that a reasonable skeptic would dispute. Work forward from a fact unique to this team. Show how it could change a buyer's economics, how the company would keep a share and how large that first business could become. Compare buying now with waiting for evidence or funding the strongest alternative. Name the risk worth taking with this cheque, the loss if wrong and the risk you refuse to finance. A credible route to a large payoff can justify a low chance of success. Explain why the upside is plausible before giving it weight.
+- **Insight.** What does the field take for granted? Why might that assumption be wrong now? Separate the founders' claim, prior work and your own extrapolation. A new combination of known technologies can change what is possible.
+- **Change.** Compare two futures at the same horizon. Let the best alternative improve too. What becomes possible for the first time, for whom, and what threshold changes their choices? Look for demand currently suppressed by cost, performance or access. A small current market can be the consequence of the constraint.
+- **Value.** Describe the smallest meaningful win and the largest consequence the idea can support. Estimate the gain per person, program or system and how far it could extend. Use a threshold, range or explicit conditional argument when quantities are unknown. Separate human benefit, economic surplus, revenue the company could retain and investor proceeds. Keep the last two for the company and price decisions.
+- **Ceiling.** What else must be true for the larger outcome? Name the next bottleneck and the fact that would shrink the upside even after technical success. A single use can be extraordinary. If a platform matters, what becomes possible on the next use?
 
-### Price the investment
+For related bets, ask what each achieves alone and what becomes possible only together. Name the dependency connecting them. Count the shared benefit once. A company's central idea may be the combination. Never average its components.
+
+**Fictional example.** Two teams halve the power required by a computing component. At one site it draws 2 W in a 100 W system. The change saves 1 W. At another it draws 8 W in a 12 W device that must fit an 8 W limit to operate without a cable. Here the same advance could enable a portable device. Ask which task becomes possible away from a socket and whether another constraint still prevents it. The better staffed team could have the smaller idea.
+
+### 2. Would I back these founders?
+
+Give a **yes or no**, confidence, the best objection and one fact that would reverse the vote. Explain why the opportunity could matter enough to accept a substantial risk of failure. A worthwhile idea can receive a pass. Say whether the objection changes the idea, the choice of team or the cheque.
+
+At **pre-seed**, identify the insight or judgment the founders earned before forming the company. The round may buy the first scientific answer. At **seed**, look for a prediction, what happened and the expensive choice it changed. Eliminating a route can count. Changing the stage label alone changes no thesis marks.
+
+Keep execution analysis proportional. Surface only the uncertainty that could change the investment decision in a short answer.
+
+1. **Team.** Who understands the constraint firsthand? What mistake could a well-funded rival repeat? Separate prior institutional work, committed access and capabilities the company must build.
+2. **Opening.** Why act now? Compare buying in with waiting or funding the alternative. Name the risk worth taking and what is lost if wrong.
+3. **Business.** Who integrates, pays and keeps the benefit? Could a partner capture most of it even after success? A valuable first asset alone can sustain a company.
+4. **Bridge.** What scarce capability survives the first project, including failure? Give a rival the public science, money and suppliers. What could it buy or bypass? Separate proposed and granted rights.
+5. **Milestone.** Identify one decisive unresolved question, the qualified judge and what changes after a positive, negative or ambiguous answer. A specialist can be the right judge years before a customer. A purchase, proof of use and repeat demand answer different questions.
+6. **Timing.** Distinguish a condition for closing from what this round buys and what can wait. Check the cost and access to reach the next meaningful decision under a realistic delay. Who covers the gap? Judge whether the idea is worth funding even if the first timetable slips.
+
+### 3. Would I write the cheque?
+
+Say **invest** or **pass** at the actual terms. A negative founding vote, denied access or a binding financing gap means **pass** even if price is missing. For a positive vote without an offer, say **unpriced**, give the terms you would seek and identify whose permission is needed. Never count that as an investment. A good company can be too expensive or closed to outside capital. For a company formed inside another institution, identify who owns the work and which entity could have issued equity.
 
 Use actual terms where available. Calculate the initial stake from cheque divided by post-money for simple primary equity. Reconcile the summary with the detailed round, option pool, optional tranches and cost to maintain ownership. When terms conflict, calculate each plausible case. State which one you would accept, with a specific limit. Do not blend incompatible terms or treat the best figure as agreed. Show gross proceeds at a defensible exit and at a downside exit. Divide required proceeds by the retained stake to find the necessary exit equity value. Separate fund contribution from return on total invested capital. If the fund supplies a hurdle, use it. Otherwise give the sensitivity and leave the hurdle open.
 
 Check the closest exit against what the buyer acquired. Who paid for the infrastructure and who owns the customer relationship? A service on rented capacity can have very different capital needs from the network it runs on. A financing valuation is a paper mark. Where possible show the highest price the supported upside can justify. State any assumptions about preferences, reserves, currency and timing that affect the answer. Keep hypothetical terms separate from actual offers.
 
-### What makes the founding bet worth taking?
-
-At **pre-seed**, a founder's prior work can justify buying the first answer. Look for a costly choice, speed of learning between meetings and which missing people the founders persuaded to join. Separate what this round funds from later capital. A credible result that could attract the next investor can be sufficient. Identify that investor's reason to care and the specific risk retired. Require the full downstream budget now only if there is no meaningful intermediate decision. Price a staged yes with a concrete closing condition. Never assume the condition has been met. Trace the hard thing they already know, why it matters now and who can use the next result. A tiny existing market, no revenue, no independent replication and a long development cycle are common at formation. Identify the change that could create demand and the specific evidence against it. At **seed**, reconstruct a prediction, what happened and the expensive choice it changed. Eliminating a route can count. A first institutional seed may still buy feasibility. Changing the stage label alone changes no thesis marks.
-
-Use these questions to support the vote. Give only the decisive details in a short review.
-
-1. **Team.** Which part of the knowledge is new and which part only comes from living with failures? Name the builder who saw a constraint firsthand, the decision that changed and the mistake another well-funded team could repeat. Separate institutional results, adviser interest and committed access. Which judgment must stay inside the company? Who owns it today?
-2. **Opening.** Remove the category name. What changed in nature, supply, cost or the user's priorities? Compare with the strongest alternative at adoption, including waiting or an incumbent bundling the feature. What improvement pays for integration, failure risk and switching? State assumptions. A local mission can supply a demanding first user. Ask which other buyer would accept that record.
-3. **Business.** Work back from one user's complete outcome. Who integrates, signs off and pays when it fails? Can the company deliver the whole result, equip a challenger or sell an indispensable part to the incumbent? If the missing integrator benefits more by doing nothing, explain why a superior component could go unused. Compare a part with other parts and the complete service with other ways to get the outcome. Name who can keep the savings. A single valuable asset can sustain a company.
-4. **Bridge.** If the first bet succeeds, which uncertainty about the larger bet falls? If it fails, what remains useful? Give a concrete second job. Name a cost, error or delay it could avoid, who can reuse the evidence, and what still has to be earned again. Give a capable rival the public science, the same suppliers and money. What could it buy, what would it have to learn, and how might it bypass that work? Check contractual control, workarounds and proposed versus granted rights separately.
-5. **Milestone.** Identify the earliest unresolved condition that could kill this plan. Distinguish a limit of nature from integration, acceptance, economics or cash. Name the last result, the operating conditions, the next judge, the observable threshold and what decision changes on success, failure or ambiguity. Use a credible specialist if feasibility is next. Avoid forcing a customer test years too early.
-
-   Match evidence to the precise claim. A technical result, performance in context, outside sign-off, repeat production, demand after use, profitable delivery and an advantage on the next job can arrive in different orders. Name the specific unit that passed and the decision it unlocked. A purchase before use can fund development. A fresh choice after use answers a different question. Price the saleable unit after losses, service burdens and working capital. For a licence, identify exactly what transfers.
-6. **Timing.** Separate the fact required before a cheque, what this round buys and what can wait. Trace dependencies through outside queues. Compare the date and full cost of the decision with committed cash and access. Move the slowest dependency back one realistic cycle. Who covers that gap and what stops if they decline? Explain when a grant, customer or partner can carry the risk more cheaply. Show how the result changes the next financing option, the cost of waiting and the adjacent stage's decision. Pass on an unreachable plan without a credible alternative. Ask for missing terms.
-
-Try both reversals. If delivery slips, name what the company still owns, who pays for the delay and whether waiting would lose access. If delivery succeeds, explain how a partner, incumbent or recurring deployment cost could still take most of the value.
-
-**Before scoring**, show how a true scientific result could leave this company with little value. Check original records before declaring a fact unknown. Credit a prediction stated or directly implied by the proposal. A test invented by the reviewer earns no marks. Score each material thesis separately and identify which one drives the round. Keep current proof separate. Update only the axis affected by a new fact. A licence can support demand for an asset while the next program's economics remain open.
+Score only on request. An idea judgment stays fixed when only financing terms change. An ownership restriction can change value capture without changing the benefit to users. Update the idea when a new constraint, alternative or use changes that benefit. Flag impossible claims explicitly. Never credit a test invented by the reviewer as founder evidence.
 
 ### Replay an investment decision
 
 - Freeze the investment date, stage, mandate, comparable cases and selection rule before revealing outcomes. Check the document version and meeting notes available then. Use the actual first offer or a clearly dated formation reconstruction. Exclude later products, contracts, fundraising, reputations and pivots. A first cheque at seed is a seed case. Skip an impossible comparison and explain why.
-- Include actual passed deals when available. Mask names and recommendations. Give each reader the same evidence. Save the founding vote, cheque call, price, decisive premise, strongest countercase and reversal. With limited capital, say which opportunity displaces which and why. Test whether the same idea at a worse price or without the critical rights changes the cheque decision.
+- Include actual passed deals when available. Mask names and recommendations. Give each reader the same evidence. Save the idea verdict, founding vote, cheque call, price, decisive premise, strongest countercase and reversal. With limited capital, say which opportunity displaces which and why. Test whether the same idea at a worse price or without the critical rights changes the cheque decision.
 - Reveal the historical decision separately. Agreement measures how closely a reader matches that investor. To assess returns, use verified cost, ownership, follow-ons, proceeds and a common cutoff. Show losses, forgone investments, paper marks and unknowns separately. Keep unpriced cases outside executed-deal counts. A list of famous winners cannot establish selection accuracy.
 - Explain each disagreement. Distinguish a poor entry decision from a sound bet that lost, or an unexpected later pivot. Change the rule on development cases, then test new ones. Disclose hindsight and source gaps. Evaluate deadline forecasts only at the user's explicit request, in a separate exercise.
 
 ## Pre-seed deep-tech scorecard
 
-When asked to score a pre-seed or formation-stage company, give **three thesis scores out of 10** and a **separate account of proof today**. Use these criteria in place of the current-evidence bands for the thesis. Apply the usual claim, provenance and risk checks throughout. Respect any requested custom rubric and label what it measures.
+When asked to score, assess ambition first, then science, differentiation and potential defensibility. Give each its own score out of 10. Keep proof today separate. Respect a requested custom rubric.
 
-State the use case, strongest alternative and central assumption. Judge the proposal as described today, including credible objections. Do not assume the team succeeds. An early company can earn high marks before it has sales, prototypes or signed licences. Unrelated revenue changes the traction record alone. Ambition, market size, funding and scientific difficulty alone earn no points.
+For ambition, assume the central advance works and hold everything else to a credible comparison. Assess the value created even if another firm captures it. For science, reopen whether the advance can work. For differentiation and potential defensibility, assess what this company might add and keep. Missing contracts, prototypes and funding do not lower ambition. Difficulty, a large industry and a long list of applications earn no automatic credit.
 
 | Axis | Five criteria in scoring order |
 | --- | --- |
+| Ambition | Importance of the blocked need · a specific insight that challenges a prevailing assumption · the change in what becomes feasible · the size of the gain over the evolving alternative · how far the gain could extend or how profoundly it changes one use |
 | Science | A real limiting constraint · a coherent mechanism · relevant prior evidence · a credible bridge to intended use · a prediction that distinguishes the mechanism from its strongest rival explanation |
 | Differentiation | A specific gap left by the strongest alternative · a distinct technical or process choice · a reason that choice changes the outcome · a material user benefit if it works · a net advantage after tradeoffs and integration costs |
 | Potential defensibility | A scarce asset the work could create · a credible route to control it · a reason the advantage could deepen or persist · time or cost for a capable rival to reproduce it · resistance to a different route to the same benefit |
 
+For ambition, a modest efficiency gain can earn 1 on the change in feasibility. Crossing a threshold that enables a previously excluded use can earn 2. A small change with extraordinary aggregate benefit can still score highly. Count a wider impact only when the first advance removes a common constraint. If a second independent invention is needed, value that possibility separately. Explain the difference between a benefit per use and the number of uses.
+
 For each criterion give **2** for a specific, compelling case that addresses the main objection, **1** for a plausible case with a named unresolved assumption, or **0** for a concrete weakness or contrary evidence. Use **?** only when there is no basis to judge even the proposal. For example, a rival already selling the same unrestricted solution is contrary evidence (0). A costly qualification step without an estimate can be plausible (1). No information about replication at all is unknown (?). Lack of company validation alone is never a zero or a reason to abstain. Add the five marks on each axis. For unknowns show the possible interval, adding 0 to 2 per unknown, and identify the missing fact. Never average axes. Flag a fatal contradiction separately even if the total looks attractive.
 
-Before a 9 or 10, challenge the strongest assumption on that axis. For science, identify which rival explanation the proposal can separate and why precedent transfers. For differentiation, name the complete alternative and the user's net gain after the hardest integration cost. For potential defensibility, say what a funded rival would still lack after buying the same inputs and trying a different route. If the answer exposes a weak premise, revisit the affected criterion once. Never deduct again merely because the work is early. For a gap to 9, identify exactly which marks would move and why.
+Before a 9 or 10, challenge the strongest assumption on that axis. For ambition, show why the best alternative would still leave a consequential gap, then identify the next constraint on that benefit. For science, identify which rival explanation the proposal can separate and why precedent transfers. For differentiation, name the complete alternative and the user's net gain after the hardest integration cost. For potential defensibility, say what a funded rival would still lack after buying the same inputs and trying a different route. If the answer exposes a weak premise, revisit the affected criterion once. Never deduct again merely because the work is early. For a gap to 9, identify exactly which marks would move and why.
 
 Show the five marks, total, confidence (low, medium or high), decisive source and what would change each score. Explain what separates it from 9. Report external precedent, company work, independent verification, commercial traction and rights separately where relevant. A paper can support the science while company performance remains open. A proposed licence can support a route to control without establishing ownership. Keep proof gaps visible even at 10. These are investor judgments, never probabilities.
 
@@ -300,7 +317,9 @@ The example improves from 0.25 to 0.04 on A. B could reverse the result. The com
 
 ### Review a pre-seed or seed round offline
 
-For just the investment vote, use `"mode": "round"` with `"scores": false`. Otherwise round mode includes the three scores. The decision requires a founding vote (`yes` or `no`), cheque call (`invest`, `pass` or `unpriced`), entry context, economics and reversal. A negative founding vote means pass. Regenerate old round answers. A prior invitation to diligence cannot be converted into an investment vote.
+Both company modes start with a cited `idea` object. It asks whether the idea is worth pursuing (`yes`, `no` or `unclear`), with the insight, change, value, ceiling and confidence. When scoring, put the five ambition marks in `idea.points`. The other three scores follow separately. Regenerate prior answers after a prompt change.
+
+For the investment decision alone, use `"mode": "round"` with `"scores": false`. Keep the qualitative idea verdict and omit all marks. The `decision` object includes a founding vote (`yes` or `no`), cheque call (`invest`, `pass` or `unpriced`), entry context, economics and reversal. A negative founding vote means pass.
 
 When scoring, both company modes ask for two top-level text fields before the marks. Use `comparison` for the product, buyer, alternative and unit of value. Use `limit` for what the evidence supports and where it could fail to transfer. The guide is included in the prompt. No network access is needed. Regenerate prior deep-tech, pre-seed and round answers when the prompt changes.
 
@@ -317,7 +336,7 @@ python review.py examples/pre-seed.json
 python review.py examples/pre-seed.json examples/pre-seed-answer.json
 ```
 
-The assistant chooses the marks and explains the evidence. Python checks all three sets of five marks, required explanations and exact quotes, then adds the scores. A `null` mark widens the interval by two. Each reply gets its own breakdown. Read the rationale and proof in the reply before acting on a score.
+The assistant chooses the marks and explains the evidence. Python checks all four sets of five marks, required explanations and exact quotes, then totals each axis separately. A `null` mark widens the interval by two. Each reply gets its own breakdown. Read the rationale and proof in the reply before acting on a score.
 
 ## Where the ideas came from
 

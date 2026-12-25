@@ -1,5 +1,19 @@
 {
-"case_id": "725f6b43c67fa695",
+  "case_id": "c3d62a73465cb1cd",
+  "idea": {
+    "verdict": "yes",
+    "confidence": "medium",
+    "points": [1, 2, 1, 1, 1],
+    "insight": "Maintenance can make shifting electricity purchases uneconomic even when off-peak heat is cheaper. Designing around service access could change the economics.",
+    "change": "A plant could afford to store heat overnight at equal uptime if the cheaper maintenance outweighs heat loss at the joints.",
+    "value": "The plant would switch for 12 saved per 100 of annual heat cost. That is a material saving for this use. The size of the bill and number of similar plants are unknown.",
+    "ceiling": "The plant still buys heat. If established suppliers lower servicing costs too, the extra saving could disappear. A new use that depends on affordable storage would expand the case.",
+    "evidence": [
+      {"source": "site", "quote": "Our cheapest qualifying storage alternative costs more to maintain than it saves."},
+      {"source": "site", "quote": "A 12% reduction in annual heat cost at equal uptime would justify switching."},
+      {"source": "team", "quote": "Removable insulation panels would reduce maintenance downtime."}
+    ]
+  },
   "comparison": "Compare the factory's annual heating bill including maintenance and downtime with the best qualifying storage alternative at equal uptime.",
   "limit": "The university demonstration supports insulation in one setting. Joint losses and servicing costs could erase tariff savings. The plant still needs to assess the 12% switching threshold.",
   "science": {
