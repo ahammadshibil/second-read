@@ -18,7 +18,9 @@ For deep-tech companies, scientific pitches and engineering investment memos, re
 
 Read [What counts as progress in this sector?](references/sectors.md) for those reviews. Use the sections that match the individual asset, component or service. Before scoring, identify what the specific evidence supports and which step to the customer's decision remains open.
 
-For pre-seed and seed diligence, read [Should this round be funded?](references/round.md). For either stage use the [thesis scorecard](references/pre-seed.md) when scoring is requested. Keep the three thesis scores, current proof and the decision about this round separate. Identify the main hypothesis behind each score when the company combines an asset with a platform.
+For pre-seed, seed and historical reviews, read [Should this round be funded?](references/round.md). For either stage use the [thesis scorecard](references/pre-seed.md) when scoring is requested. Keep the three thesis scores, current proof and the decision about this round separate. Identify the main hypothesis behind each score when the company combines an asset with a platform.
+
+When replaying an investment decision, save calls before reading follow-up. Use the replay instructions in the round guide. For paired forecasts, `python scripts/review.py --backtest before.json after.json outcomes.json` takes three maps with identical event IDs. Use whole percentages, then outcomes 1, 0 or null. Check the underlying evidence separately.
 
 ## Check the quotes
 

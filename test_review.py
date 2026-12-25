@@ -11,6 +11,27 @@ review = import_module("skills.second-read.scripts.review")
 EXAMPLES = Path(__file__).parent / "examples"
 
 
+class BacktestTests(unittest.TestCase):
+    def test_paired_and_missing(self):
+        with redirect_stdout(io.StringIO()) as report:
+            review.backtest({"a": 50, "b": 0}, {"b": 100, "a": 80}, {"a": 1, "b": None})
+        self.assertIn("Resolved 1/2 | unknown IDs: b", report.getvalue())
+        self.assertIn("before 0.25000 | after 0.04000", report.getvalue())
+        self.assertIn("-0.60500 to +0.39500", report.getvalue())
+
+    def test_no_resolved_events(self):
+        with redirect_stdout(io.StringIO()) as report:
+            review.backtest({"a": 60}, {"a": 20}, {"a": None})
+        self.assertNotIn("Brier", report.getvalue())
+        self.assertIn("-0.32000 to +0.48000", report.getvalue())
+
+    def test_reject_invalid_pairs(self):
+        for changed, outcome in [({"b": 50}, 0), ({"a": True}, 1), ({"a": 101}, 0),
+                                 ({"a": 30}, False), ({"a": 30}, "unknown")]:
+            with self.assertRaises(ValueError):
+                review.backtest({"a": 50}, changed, {"a": outcome})
+
+
 class ReviewTests(unittest.TestCase):
     def setUp(self):
         self.case = review.read(EXAMPLES / "case.json")

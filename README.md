@@ -40,6 +40,16 @@ Return one short review. If the user supplies multiple answers, check their quot
 
 ## Deep-tech investing
 
+**For a historical review**, give the chat only the original investment materials first. Keep later reports in a separate file until the calls are saved.
+
+```text
+Use Second Read at https://github.com/ahammadshibil/second-read.
+What would be worth funding even if the team is late? How could I lose
+money even if it delivers? Record one dated milestone per company, its
+probability and what evidence counts. Stop before opening later reports.
+When I add follow-up, score the frozen calls and show any missing outcomes.
+```
+
 Paste this with a deck, research note or investment memo in a chat that can read links.
 
 ```text
@@ -119,26 +129,38 @@ Read the examples below as investor questions. The links explain methods and dis
 
 ## Should this round be funded?
 
-For pre-seed and seed, give the **strongest reason to back this team now** and the strongest objection. Lead with **advance to diligence**, **hold for a named fact**, or **pass on this round**. Advancing opens diligence. It does not commit capital. Use only information available by the decision date. Hide later outcomes and investor names when replaying a case.
+For pre-seed and seed, lead with **advance to diligence**, **hold for a named fact** or **pass on this round**. Advancing opens diligence. Give the strongest reason to back the team now and the strongest objection. Use only evidence available at the decision date. These questions draw on [Deeptech in First Principles](https://ahammadshibil.com/book/), especially chapters 6–10, 12 and 13.
 
-At **pre-seed**, prior work can justify funding the first experiment. State what the team can learn even with no customer yet. At **seed**, reconstruct a prediction, what happened and the expensive decision that changed. Eliminating a route can count. A first institutional seed may still buy feasibility. Judge the work already financed and the next use of funds. Changing a stage label alone changes no thesis marks.
+At **pre-seed**, a founder's prior work can justify buying the first answer. At **seed**, reconstruct a prediction, what happened and the expensive choice it changed. Eliminating a route can count. A first institutional seed may still buy feasibility. Judge the work already financed and the next use of funds. Changing the stage label alone changes no thesis marks.
 
-Answer these questions in order. In a short response use this sentence as a check. “Fund or investigate ___ against ___ first. Success would settle ___ and still leave ___ open.” Name the alternative explicitly even when space is tight.
+Answer these six questions. In a short review, keep the decision clear enough to finish this sentence. “Investigate ___ against ___ first. Success would settle ___ and still leave ___ open.”
 
-1. **Team.** What costly constraint did a named builder encounter firsthand? Link that experience to one choice a capable team reading the same paper might miss. Separate founder work, institutional assets, adviser interest and committed access. Name the missing owner.
-2. **Opening.** What changed in science, supply, cost or buyer priorities? What becomes possible that the best available solution cannot do at the adoption date? Name the threshold that would make a buyer switch after integration and the likely incumbent response. Flag assumptions.
-3. **Business.** Name the smallest useful product, asset or technical result and its own user and alternative. Then name the much larger opportunity and its different rival. A buyer of a part compares other parts. A buyer of the finished service may do without it. Compare each at the right level. A first sale can be years away. If one asset alone can support a large business, assess its economics on that basis.
-4. **Bridge.** If the first bet works, which uncertainty about the larger bet falls, what remains untested and what can the company reuse or control on the next project? Test the reverse too. If the big idea fails, what still has value? Income from a side business may extend runway without proving anything about the core science. A useful technical result can matter before revenue.
-5. **Milestone.** Start at the last demonstrated result. Name the very next technical or commercial decision, who can judge it and what they would accept. If the team still needs to build, ask what a first build could rule out. A credible specialist or technical partner may be the right judge. Keep a later pilot, purchase order or full network off the critical path unless it resolves today's risk. State what would advance, stop or leave the issue open.
+1. **Team.** Which part of the knowledge is new and which part only comes from living with failures? Name the builder who saw a constraint firsthand, the decision that changed and the mistake another well-funded team could repeat. Separate institutional results, adviser interest and committed access. Which judgment must stay inside the company? Who owns it today?
+2. **Opening.** Remove the category name. What changed in nature, supply, cost or the user's priorities? Compare with the strongest alternative at adoption, including waiting or an incumbent bundling the feature. What improvement pays for integration, failure risk and switching? State assumptions. A local mission can supply a demanding first user. Ask which other buyer would accept that record.
+3. **Business.** Work back from one user's complete outcome. Who integrates, signs off and pays when it fails? Can the company deliver the whole result, equip a challenger or sell an indispensable part to the incumbent? If the missing integrator benefits more by doing nothing, explain why a superior component could go unused. Compare a part with other parts and the complete service with other ways to get the outcome. Name who can keep the savings. A single valuable asset can sustain a company.
+4. **Bridge.** If the first bet succeeds, which uncertainty about the larger bet falls? If it fails, what remains useful? Give a concrete second job. Name a cost, error or delay it could avoid, who can reuse the evidence, and what still has to be earned again. Give a capable rival the public science, the same suppliers and money. What could it buy, what would it have to learn, and how might it bypass that work? Check contractual control, workarounds and proposed versus granted rights separately.
+5. **Milestone.** Identify the earliest unresolved condition that could kill this plan. Distinguish a limit of nature from integration, acceptance, economics or cash. Name the last result, the operating conditions, the next judge, the observable threshold and what decision changes on success, failure or ambiguity. Use a credible specialist if feasibility is next. Avoid forcing a customer test years too early.
 
-   Check the economics in parallel. Price a component after changeover, a process per saleable unit after losses, infrastructure at minimum viable use or a licence on what can transfer. Mark estimates as assumptions. A business can fail this check before its science fails.
-6. **Timing.** Name the fact required before a cheque, the question this round buys and what can wait. Compare the dated decision and all-in cost with committed cash, requested capital and dependencies separately. Explain the price of waiting. If essential access is denied or the decision is unreachable with no alternative, pass on this plan. Missing terms require a question. Explain how the adjacent stage would change the call.
+   Match evidence to the precise claim. A technical result, performance in context, outside sign-off, repeat production, demand after use, profitable delivery and an advantage on the next job can arrive in different orders. Name the specific unit that passed and the decision it unlocked. A purchase before use can fund development. A fresh choice after use answers a different question. Price the saleable unit after losses, service burdens and working capital. For a licence, identify exactly what transfers.
+6. **Timing.** Separate the fact required before a cheque, what this round buys and what can wait. Trace dependencies through outside queues. Compare the date and full cost of the decision with committed cash and access. Move the slowest dependency back one realistic cycle. Who covers that gap and what stops if they decline? Explain when a grant, customer or partner can carry the risk more cheaply. Show how the result changes the next financing option, the cost of waiting and the adjacent stage's decision. Pass on an unreachable plan without a credible alternative. Ask for missing terms.
 
-Before scoring, ask what the same clues would mean if a competitor supplied the product. Tie high marks to a specific choice, causal argument or obstacle. If a summary omits the mechanism, rights or a copying barrier, check the underlying record when available before returning an interval. Credit a prediction stated or directly implied by the proposal. A test invented by the reviewer belongs in next steps and earns no marks. Keep proposed filings, granted rights and a rival's ability to work around them separate.
+**Give two separate judgments.** Which expensive decision is worth buying now? How likely is the announced milestone on schedule, if asked? Try both reversals before recommending a cheque.
 
-For a later round, update only the claim the new observation bears on. Explain which risk moved, which mark if any should change, and why. A grant may improve access. One licence can validate a transaction while the economics of the next one stay open.
+- **Late and still valuable.** What scarce capability or bargaining position can the team keep building during a delay? Name the evidence it still needs, a cheaper way to buy that evidence and what waiting would forfeit. If the delay exhausts cash or access, explain why the opportunity may survive in someone else's hands.
+- **On time and still a bad investment.** Suppose the target is met. Who can take the value, what cost scales with every deployment, or what permission expires? If the buyer can take the result and start over elsewhere, say what the company still owns.
 
-When scoring, keep the same subject across science, differentiation and potential defensibility. If the case combines a product with a platform, identify which one drives the investment and score each material thesis separately. Never borrow the product's scientific precedent to score the platform's learning claim. Keep proof today separate. Identify the uncertainty that most affects the decision.
+State which case changes the call. Give one observable reason to stop funding. A patient investor still needs a deadline for learning. Where fund size and ownership are supplied, work back from the required proceeds using ownership **after** dilution. State what the first business could support alone before counting the larger opportunity. Leave missing terms open.
+
+**Before scoring**, show how a true scientific result could leave this company with little value. Check original records before declaring a fact unknown. Credit a prediction stated or directly implied by the proposal. A test invented by the reviewer earns no marks. Score each material thesis separately and identify which one drives the round. Keep current proof separate. Update only the axis affected by a new fact. A licence can support demand for an asset while the next program's economics remain open.
+
+### Replay a decision
+
+When asked to backtest, separate the quality of the opportunity from the chance of a dated event. Never convert a thesis score into a probability. A cheap milestone can be likely and almost irrelevant to the investment.
+
+- Before seeing outcomes, fix the cohort, cutoffs, comparison method and a reserved group. Include stalled and contrary cases. Strip names, investors and retrospective language. Keep a dated source for every input. If the cases are famous, disclose possible hindsight.
+- Save one row per call with the exact object, event, threshold, judge, deadline, probability if requested, strongest contrary fact and implication for the round. State the shortest sufficient route and the dependency most likely to slip. Check whether a second route really counts. Do two announced attempts share the same obstacle? For sales, reconstruct what must be delivered and recognized by the fiscal cutoff. Flag missing records upfront and name the one that would resolve the call.
+- Open follow-up only after saving the calls. Record **yes**, **no** or **unknown** with dated evidence. Distinguish an explicit delay from silence. Keep a reported event separate from independent confirmation. If a component passed on another party's system, apply the original wording and show the narrower interpretation too. Preserve the original target when a company pivots.
+- Compare the old and revised calls on the same resolved cases. Show misses, unknowns and whether missing outcomes could reverse the conclusion. For probabilities, average (probability as a fraction minus the 0 or 1 outcome) squared. Lower is better. Compare with a simple baseline. Revise on development cases, freeze the change, then open the reserved group once. Report a failed comparison candidly. A milestone test supports no claim about investment returns.
 
 ## Pre-seed deep-tech scorecard
 
@@ -153,6 +175,8 @@ State the use case, strongest alternative and central assumption. Judge the prop
 | Potential defensibility | A scarce asset the work could create · a credible route to control it · a reason the advantage could deepen or persist · time or cost for a capable rival to reproduce it · resistance to a different route to the same benefit |
 
 For each criterion give **2** for a specific, compelling case that addresses the main objection, **1** for a plausible case with a named unresolved assumption, or **0** for a concrete weakness or contrary evidence. Use **?** only when there is no basis to judge even the proposal. For example, a rival already selling the same unrestricted solution is contrary evidence (0). A costly qualification step without an estimate can be plausible (1). No information about replication at all is unknown (?). Lack of company validation alone is never a zero or a reason to abstain. Add the five marks on each axis. For unknowns show the possible interval, adding 0 to 2 per unknown, and identify the missing fact. Never average axes. Flag a fatal contradiction separately even if the total looks attractive.
+
+Before a 9 or 10, challenge the strongest assumption on that axis. For science, identify which rival explanation the proposal can separate and why precedent transfers. For differentiation, name the complete alternative and the user's net gain after the hardest integration cost. For potential defensibility, say what a funded rival would still lack after buying the same inputs and trying a different route. If the answer exposes a weak premise, revisit the affected criterion once. Never deduct again merely because the work is early. For a gap to 9, identify exactly which marks would move and why.
 
 Show the five marks, total, confidence (low, medium or high), decisive source and what would change each score. Explain what separates it from 9. Report external precedent, company work, independent verification, commercial traction and rights separately where relevant. A paper can support the science while company performance remains open. A proposed licence can support a route to control without establishing ownership. Keep proof gaps visible even at 10. These are investor judgments, never probabilities.
 
@@ -243,6 +267,16 @@ python review.py examples/deep-tech.json examples/deep-tech-answer.json
 ```
 
 The ID changes with the case or prompt. It cannot authenticate a run or detect copied responses in different files. Check the reasoning, units, independence, and original documents yourself. Run the offline tests with `python -m unittest -v`.
+
+### Compare forecasts offline
+
+Save both sets of forecasts before gathering the outcomes. Use the same event IDs in all three JSON objects. Keep the original wording, cutoff and supporting records next to the files. For example, compare `{"A": 50, "B": 60}` with `{"A": 80, "B": 40}` against `{"A": 1, "B": null}`. Use whole percentages and outcomes of 1 for yes, 0 for no and null for unknown.
+
+```sh
+python review.py --backtest before.json after.json outcomes.json
+```
+
+The example improves from 0.25 to 0.04 on A. B could reverse the result. The command reports the range across every possible resolution of missing events. It checks arithmetic and paired IDs. The reviewer must verify dates, comparable definitions and outcome evidence.
 
 ### Review a pre-seed or seed round offline
 

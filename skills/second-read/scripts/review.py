@@ -247,13 +247,53 @@ def compare(case, case_id, paths):
     return 0 if n == len(paths) else 1
 
 
+def backtest(before, after, outcomes):
+    """Compare paired forecasts in percent. Missing outcomes stay unscored."""
+    if not outcomes or before.keys() != after.keys() or before.keys() != outcomes.keys():
+        raise ValueError("use the same nonempty set of event IDs in all three files")
+    losses = [0, 0]
+    lower = upper = 0
+    missing = []
+    for key, outcome in outcomes.items():
+        a, b = before[key], after[key]
+        if any(type(p) is not int or not 0 <= p <= 100 for p in (a, b)):
+            raise ValueError(f"{key} needs integer percentages from 0 to 100")
+        if outcome is None:
+            missing.append(key)
+            # Each unknown could resolve either way, independently.
+            deltas = [(b - y)**2 - (a - y)**2 for y in (0, 100)]
+            lower += min(deltas)
+            upper += max(deltas)
+        elif type(outcome) is int and outcome in (0, 1):
+            losses[0] += (a - 100 * outcome)**2
+            losses[1] += (b - 100 * outcome)**2
+        else:
+            raise ValueError(f"{key} needs outcome 0, 1 or null")
+    total = len(outcomes)
+    n = total - len(missing)
+    print(f"Resolved {n}/{total} | unknown IDs: {', '.join(missing) or 'none'}")
+    if n:
+        print(f"Brier (lower is better) | before {losses[0]/(10000*n):.5f} | "
+              f"after {losses[1]/(10000*n):.5f} | always 50% 0.25000")
+    if missing:
+        delta = losses[1] - losses[0]
+        print("Possible full-cohort difference (after minus before) | "
+              f"{(delta+lower)/(10000*total):+.5f} to {(delta+upper)/(10000*total):+.5f}")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--backtest", action="store_true", help="compare before.json after.json outcomes.json")
     parser.add_argument("case", type=Path)
     parser.add_argument("answers", type=Path, nargs="*", help="omit to print the prompt")
     args = parser.parse_args()
     try:
         case = read(args.case)
+        if args.backtest:
+            if len(args.answers) != 2:
+                parser.error("--backtest requires before.json after.json outcomes.json")
+            backtest(case, read(args.answers[0]), read(args.answers[1]))
+            return 0
         case_id, prompt = prepare(case)
     except (OSError, ValueError) as error:
         parser.error(str(error))
