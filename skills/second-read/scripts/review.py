@@ -15,7 +15,7 @@ ROUND = PRE_SEED.with_name("round.md")
 SECTORS = PRE_SEED.with_name("sectors.md")
 COMPANY_MODES = ("pre-seed", "round")
 IDEA_FIELDS = ("insight", "change", "value", "ceiling")
-DECISION_FIELDS = ("entry", "price", "opening", "business", "bridge", "milestone", "timing", "reversal")
+DECISION_FIELDS = ("entry", "opening", "business", "bridge", "milestone", "timing", "reversal")
 TEAM_FIELDS = ("judgment", "coaching", "revisit")
 AXES = ("science", "differentiation", "potential_defensibility")
 VERDICTS = ("supported", "partial", "contradicted", "unresolved")
@@ -41,26 +41,35 @@ def text(value):
     return isinstance(value, str) and bool(value.strip())
 
 
+def wants_scores(case):
+    return case["mode"] == "pre-seed" or case.get("scores", False)
+
+
 def pre_seed_prompt(case, packet):
     fields = {"company", "mode", "sources"}
-    guide = """First judge the idea with the team, progress, ownership and deal terms set aside.
+    subject = "the founders" if case["mode"] == "round" else "the founders and the cheque"
+    guide = f"""First judge the idea with the team, progress, ownership and deal terms set aside.
 Assume only the proposed advance works. What becomes possible? What is that worth?
-Keep this judgment separate when assessing the founders and the cheque."""
-    if case.get("scores", True):
+Keep this judgment separate when assessing {subject}."""
+    if wants_scores(case):
         guide += "\n\n" + PRE_SEED.read_text(encoding="utf-8").strip()
     if case["mode"] == "round":
         fields.add("stage")
-        if "scores" in case:
-            fields.add("scores")
-            if type(case["scores"]) is not bool:
-                raise ValueError("scores must be true or false")
+        for option in ("scores", "pricing"):
+            if option in case:
+                fields.add(option)
+                if type(case[option]) is not bool:
+                    raise ValueError(f"{option} must be true or false")
         if "thesis" in case:
             fields.add("thesis")
             if not text(case["thesis"]):
                 raise ValueError("supply a specific thesis to score")
         if case.get("stage") not in ("pre-seed", "seed"):
             raise ValueError("round mode requires stage pre-seed or seed")
-        guide += "\n\n" + ROUND.read_text(encoding="utf-8").strip()
+        round_guide = ROUND.read_text(encoding="utf-8").strip()
+        if not case.get("pricing"):
+            round_guide = round_guide.partition("### Optional deal terms")[0].rstrip()
+        guide += "\n\n" + round_guide
     guide += "\n\n" + SECTORS.read_text(encoding="utf-8").strip()
     if set(case) != fields or not text(case["company"]):
         raise ValueError(f"expected a named company and exactly {sorted(fields)}")
@@ -79,13 +88,12 @@ yes, no or unclear and confidence to low, medium or high. Supply four nonempty s
 - ceiling: where value runs out even if the advance works, and what would change your view.
 Include evidence in idea as a nonempty array of exact citations from the supplied sources,
 each formatted {{"source":"ID","quote":"contiguous original passage"}}."""
-    if case.get("scores", True):
+    if wants_scores(case):
         prompt += "\nIn idea include points for ambition using the five marks in the rubric. Explain them in the four strings."
     if case["mode"] == "round":
         prompt += f"""
 Judge the named thesis or identify the main bet in business. Treat other bets separately.
-Then add a decision object. Set bet to yes or no and call to invest, pass or unpriced.
-A no requires pass. Use unpriced only for a yes without usable terms.
+Then add a decision object. Set bet to yes or no on backing the founders.
 Include nonempty strings named {", ".join(DECISION_FIELDS)}.
 Use an object for decision.team. Set signal to positive, mixed, concern or unknown
 for the evidence about the founders' judgment at entry. Give three short strings:
@@ -95,11 +103,17 @@ for the evidence about the founders' judgment at entry. Give three short strings
 - revisit: one question and the answer or action that would change your assessment.
 Give team its own evidence array of exact citations in the format below.
 Use [] only for unknown. Keep founder evidence separate from thesis marks.
-In entry identify the decision date, stage and limits of the record. In price explain
-the offered economics and your limit. In reversal give the one fact that would flip the vote.
+In entry identify the decision date, stage and limits of the record.
+In reversal give the one fact that would flip the vote.
 Include evidence inside decision as a nonempty array of exact citations, each formatted
 {{"source":"ID","quote":"contiguous original passage"}}."""
-        if not case.get("scores", True):
+        if case.get("pricing"):
+            prompt += """
+In decision set call to invest, pass or unpriced and give a nonempty price explanation.
+A no requires pass. Use unpriced only for a yes without usable terms."""
+        else:
+            prompt += "\nOmit call and price. Give no cheque amount, valuation, dilution or return scenarios."
+        if not wants_scores(case):
             return prompt + "\nReturn only case_id, idea and decision. Omit scores and forecasts. Omit points from idea."
     prompt += f"""
 Before scoring the science and company, include two top-level strings:
@@ -205,7 +219,7 @@ def scorecard(answer, case):
     refs = citations(idea, case, allow_empty=False)
     rows = [f"Thesis | {case['thesis']}"] if "thesis" in case else []
     rows.append(f"Worth pursuing: {idea['verdict']} | {idea['confidence']} confidence | sources {', '.join(sorted(refs))}")
-    if case.get("scores", True):
+    if wants_scores(case):
         rows.append(score_line("Ambition", idea))
     elif "points" in idea:
         raise ValueError("omit idea points when scores are off")
@@ -214,10 +228,15 @@ def scorecard(answer, case):
         decision = answer.get("decision")
         if not isinstance(decision, dict) or decision.get("bet") not in ("yes", "no"):
             raise ValueError("vote yes or no on the founding bet")
-        if decision.get("call") not in ("invest", "pass", "unpriced"):
-            raise ValueError("choose invest, pass or unpriced for the cheque")
-        if decision["bet"] == "no" and decision["call"] != "pass":
-            raise ValueError("a no on the founding bet requires a pass")
+        cheque = ""
+        if case.get("pricing"):
+            if decision.get("call") not in ("invest", "pass", "unpriced") or not text(decision.get("price")):
+                raise ValueError("pricing requires a call and a price explanation")
+            if decision["bet"] == "no" and decision["call"] != "pass":
+                raise ValueError("a no on the founding bet requires a pass")
+            cheque = f" | Cheque: {decision['call']}"
+        elif "price" in decision or "call" in decision:
+            raise ValueError("omit price and call unless pricing was requested")
         if not all(text(decision.get(k)) for k in DECISION_FIELDS):
             raise ValueError("round decision needs " + ", ".join(DECISION_FIELDS))
         team = decision.get("team")
@@ -229,10 +248,12 @@ def scorecard(answer, case):
         rows.append(f"Founder evidence | {team['signal']} | sources {', '.join(sorted(team_refs)) or '-'}")
         rows.extend(f"{k.capitalize()} | {team[k]}" for k in TEAM_FIELDS)
         refs = citations(decision, case, allow_empty=False)
-        rows.append(f"{case['stage'].capitalize()} | Back the bet: {decision['bet']} | "
-                    f"Cheque: {decision['call']} | sources {', '.join(sorted(refs))}")
+        rows.append(f"{case['stage'].capitalize()} | Back the bet: {decision['bet']}{cheque} | "
+                    f"sources {', '.join(sorted(refs))}")
         rows.extend(f"{k.capitalize()} | {decision[k]}" for k in DECISION_FIELDS)
-        if not case.get("scores", True):
+        if case.get("pricing"):
+            rows.append(f"Price | {decision['price']}")
+        if not wants_scores(case):
             if set(answer) != {"case_id", "idea", "decision"}:
                 raise ValueError("decision-only answers require just case_id, idea and decision")
             return "\n".join(rows)

@@ -8,7 +8,7 @@ If the user has provided material, review it now. If they have only shared this 
 
 For an early team, reconstruct one founder decision before judging the people. What could an investor coach? What would still distinguish the founders if a peer received the same help? Give one question that could change your view. Keep this judgment provisional and separate from the science.
 
-For scientific or engineering companies, apply the deep-tech and sector guidance below. At pre-seed and seed, start with the idea. What becomes possible, who benefits and how much if the advance works? Then judge the founders and cheque separately. Use the round guide even when scores are off. If asked, score ambition, science, differentiation and potential defensibility separately from proof today. Keep ordinary reviews brief.
+For scientific or engineering companies, apply the deep-tech and sector guidance below. At pre-seed and seed, start with the idea. What becomes possible and who benefits if the advance works? Then say whether you would back the founders. Give a qualitative answer by default. Include scores or deal terms only when specifically requested. Keep ambition, science, differentiation and potential defensibility separate from proof today. Keep ordinary reviews brief.
 
 Use all three sections below unless the user asks for just one. Lead with the finding that matters most. Show the exact evidence and calculation, how many independent observations there are, the best case against your conclusion, and what would change the decision. When there is no decision, challenge the strongest inference instead. Limit conclusions to what you can actually read. Say when a source or a passage is unavailable.
 
@@ -174,7 +174,7 @@ Read the examples below as investor questions. The links explain methods and dis
 
 ## Should we have invested at pre-seed?
 
-Use only evidence available at entry. Make three separate judgments in order. These questions draw on [Deeptech in First Principles](https://ahammadshibil.com/book/), especially [The Two Frontiers](https://ahammadshibil.com/book/chapter-2/) and [The Product That Builds the Next Product](https://ahammadshibil.com/book/chapter-9/).
+Use only evidence available at entry. First judge the idea, then decide whether you would back these founders. Give a qualitative answer by default. Omit scores, cheque sizes, valuations, ownership maths and return scenarios unless the user specifically asks for them. These questions draw on [Deeptech in First Principles](https://ahammadshibil.com/book/), especially [The Two Frontiers](https://ahammadshibil.com/book/chapter-2/) and [The Product That Builds the Next Product](https://ahammadshibil.com/book/chapter-9/).
 
 ### 1. Is the idea worth pursuing?
 
@@ -182,7 +182,7 @@ Answer **yes, no or unclear** before considering the team, patents, traction, sc
 
 - **Insight.** What does the field take for granted? Why might that assumption be wrong now? Separate the founders' claim, prior work and your own extrapolation. A new combination of known technologies can change what is possible.
 - **Change.** Compare two futures at the same horizon. Let the best alternative improve too. What becomes possible for the first time, for whom, and what threshold changes their choices? Look for demand currently suppressed by cost, performance or access. A small current market can be the consequence of the constraint.
-- **Value.** Describe the smallest meaningful win and the largest consequence the idea can support. Estimate the gain per person, program or system and how far it could extend. Use a threshold, range or explicit conditional argument when quantities are unknown. Separate human benefit, economic surplus, revenue the company could retain and investor proceeds. Keep the last two for the company and price decisions.
+- **Value.** Describe the smallest meaningful win and the largest consequence the idea can support. Estimate the gain per person, program or system and how far it could extend. Use a threshold, range or explicit conditional argument when quantities are unknown. Separate the benefit to users from what the company could retain.
 - **Ceiling.** What else must be true for the larger outcome? Name the next bottleneck and the fact that would shrink the upside even after technical success. A single use can be extraordinary. If a platform matters, what becomes possible on the next use?
 
 For related bets, ask what each achieves alone and what becomes possible only together. Name the dependency connecting them. Count the shared benefit once. A company's central idea may be the combination. Never average its components.
@@ -191,7 +191,7 @@ For related bets, ask what each achieves alone and what becomes possible only to
 
 ### 2. Would I back these founders?
 
-Give a **yes or no**, confidence, the best objection and one fact that would reverse the vote. Explain why the opportunity could matter enough to accept a substantial risk of failure. A worthwhile idea can receive a pass. Say whether the objection changes the idea, the choice of team or the cheque.
+Give a **yes or no**, confidence, the best objection and one fact that would reverse the vote. Explain why the opportunity could matter enough to accept a substantial risk of failure. A worthwhile idea can receive a pass. Say whether the objection changes the idea, the choice of team or the investment decision.
 
 At **pre-seed**, ask why this particular team could see an important possibility early. The round can buy the first scientific answer. At **seed**, also look for a prediction, what happened and which choice changed. Eliminating a route can count. Changing the stage label alone changes no thesis marks.
 
@@ -209,7 +209,7 @@ Reconstruct **one choice** in the founder's terms. What did they expect and why?
 
 Let the evidence change the vote. A distinctive choice can justify backing a founder before the first result. Discount a teachable gap when the team can close it in time. If the investor supplied the whole strategy, withhold credit for independent insight until the founders make a consequential choice of their own.
 
-In a short review give the strongest observation, help you could offer and what you would listen for next. Describe evidence as **positive** for a specific choice that raises conviction, **mixed** for conflicting observations, **concern** for a consequential pattern, or **unknown** when the record cannot distinguish these. Missing evidence lowers confidence. Keep the idea, science and cheque separate. No second meeting is required.
+In a short review give the strongest observation, help you could offer and what you would listen for next. Describe evidence as **positive** for a specific choice that raises conviction, **mixed** for conflicting observations, **concern** for a consequential pattern, or **unknown** when the record cannot distinguish these. Missing evidence lowers confidence. Keep the founder judgment separate from the science. No second meeting is required.
 
 #### What else could change the vote?
 
@@ -222,25 +222,31 @@ Keep execution analysis proportional. Surface only the uncertainty that could ch
 5. **Milestone.** Identify one decisive unresolved question, the qualified judge and what changes after a positive, negative or ambiguous answer. A specialist can be the right judge years before a customer. A purchase, proof of use and repeat demand answer different questions.
 6. **Timing.** Distinguish a condition for closing from what this round buys and what can wait. Check the cost and access to reach the next meaningful decision under a realistic delay. Who covers the gap? Judge whether the idea is worth funding even if the first timetable slips.
 
-### 3. Would I write the cheque?
-
-Say **invest** or **pass** at the actual terms. A negative founding vote, denied access or a binding financing gap means **pass** even if price is missing. For a positive vote without an offer, say **unpriced**, give the terms you would seek and identify whose permission is needed. Never count that as an investment. A good company can be too expensive or closed to outside capital. For a company formed inside another institution, identify who owns the work and which entity could have issued equity.
-
-Use actual terms where available. Calculate the initial stake from cheque divided by post-money for simple primary equity. Reconcile the summary with the detailed round, option pool, optional tranches and cost to maintain ownership. When terms conflict, calculate each plausible case. State which one you would accept, with a specific limit. Do not blend incompatible terms or treat the best figure as agreed. Show gross proceeds at a defensible exit and at a downside exit. Divide required proceeds by the retained stake to find the necessary exit equity value. Separate fund contribution from return on total invested capital. If the fund supplies a hurdle, use it. Otherwise give the sensitivity and leave the hurdle open.
-
-Check the closest exit against what the buyer acquired. Who paid for the infrastructure and who owns the customer relationship? A service on rented capacity can have very different capital needs from the network it runs on. A financing valuation is a paper mark. Where possible show the highest price the supported upside can justify. State any assumptions about preferences, reserves, currency and timing that affect the answer. Keep hypothetical terms separate from actual offers.
-
-Score only on request. An idea judgment stays fixed when only financing terms change. An ownership restriction can change value capture without changing the benefit to users. Update the idea when a new constraint, alternative or use changes that benefit. Flag impossible claims explicitly. Never credit a test invented by the reviewer as founder evidence.
+End with what stands out, what you could coach and the observation that would change your vote. A question about backing a company is enough to make this call without discussing deal terms.
 
 ### Replay an investment decision
 
 - Freeze the mandate, case list, cutoff, stage and selection rule. Rank using later records in a separate file. Never put that ranking, recommendations, funding outcomes or later products in the reader's packet. Include actual passes and a plausible losing alternative. Mask identities when possible. Disclose known outcomes and prior familiarity.
-- Use a dated offer or memo and the last version available by the cutoff. Recover earlier notes, attachments, founder work and the original financing instrument. A round size alone cannot price a cheque. Check conversion, dilution, partner rights and whether terms were open to this investor. Keep missing terms distinct from confirmed exclusion.
+- Use the last available version of a dated memo, pitch or meeting record. Recover earlier notes, attachments and founder work.
 - Separate dated pre-seed records, founding reconstructions and later rounds. A seed cheque remains seed. For a later interview about a prior event, record both dates. Rerun without that testimony and flag votes that depend on it. Do not assume the original investor knew a fact simply because it had happened.
-- Save the idea verdict, team vote, cheque, terms, strongest objection and reversal before comparison. If a founder vote changes, identify the precise evidence or reasoning responsible. When capital is limited say which opportunity displaces which. Stress the same idea at a worse price or without access. Hold idea value fixed unless the user benefit changes.
-- Show separate counts for backing teams, investing on available terms and agreement on comparable offers. Keep unpriced and closed cases visible. A committee recommendation, a completed investment and a profitable exit are three different labels. Return estimates require ownership, costs, follow-ons, proceeds and a common date. A sample selected for fame cannot measure predictive accuracy.
-- Pair the strongest yes with a similar pass. Give both the same search for prior work, failed alternatives and original terms. Strip the richer file to comparable detail and vote again. If the gap disappears, report the dependence on record quality. Allow both teams to earn a yes or both to fail.
+- Save the idea verdict, founder vote, strongest objection and reversal before comparison. Explain changes in the vote. A founder vote alone says nothing about whether an investment closed or earned a return.
+- Pair the strongest yes with a similar pass. Give both the same search for prior work and failed alternatives. Strip the richer file to comparable detail and vote again. If the gap disappears, report the dependence on record quality. Allow both teams to earn a yes or both to fail.
 - Repair the evidence with the original rule first. Then change one rule and hold that evidence fixed. Test the revision on contrary cases and preserve remaining misses. Label repeated cases as development work. Reserve genuinely unseen cases for validation. Evaluate deadlines only on request.
+
+### Optional deal terms
+
+Use this section only for an explicit request about terms, pricing or returns. Answer just the question asked. A request for thesis scores does not request a valuation.
+
+Say **invest** or **pass** at the actual terms. A negative founding vote, denied access or a binding financing gap means **pass** even if price is missing. For a positive vote without an offer, say **unpriced**, and leave the price open. Only suggest terms if the user asks for a proposal. Never count that as an investment. A good company can be too expensive or closed to outside capital. For a company formed inside another institution, identify who owns the work and which entity could have issued equity.
+
+For ownership questions use actual terms where available. Calculate the initial stake from cheque divided by post-money for simple primary equity. Reconcile the summary with the detailed round, option pool, optional tranches and cost to maintain ownership. When terms conflict, calculate each plausible case. State which one you would accept, with a specific limit. Do not blend incompatible terms or treat the best figure as agreed. For return scenarios show gross proceeds at a defensible exit and at a downside exit. Divide required proceeds by the retained stake to find the necessary exit equity value. Separate fund contribution from return on total invested capital. If the fund supplies a hurdle, use it. Otherwise give the sensitivity and leave the hurdle open.
+
+Check the closest exit against what the buyer acquired. Who paid for the infrastructure and who owns the customer relationship? A service on rented capacity can have very different capital needs from the network it runs on. A financing valuation is a paper mark. When asked for a valuation, show the highest price the supported upside can justify. State any assumptions about preferences, reserves, currency and timing that affect the answer. Keep hypothetical terms separate from actual offers.
+
+Score only on request. An idea judgment stays fixed when only financing terms change. An ownership restriction can change value capture without changing the benefit to users. Update the idea when a new constraint, alternative or use changes that benefit. Flag impossible claims explicitly. Never credit a test invented by the reviewer as founder evidence.
+
+- Use a dated offer or memo and the last version available by the cutoff. Recover earlier notes, attachments, founder work and the original financing instrument. A round size alone cannot price a cheque. Check conversion, dilution, partner rights and whether terms were open to this investor. Keep missing terms distinct from confirmed exclusion.
+- Show separate counts for backing teams, investing on available terms and agreement on comparable offers. Keep unpriced and closed cases visible. A committee recommendation, a completed investment and a profitable exit are three different labels. Return estimates require ownership, costs, follow-ons, proceeds and a common date. A sample selected for fame cannot measure predictive accuracy.
 
 ## Pre-seed deep-tech scorecard
 

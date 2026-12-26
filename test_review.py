@@ -250,7 +250,8 @@ class PreSeedTests(unittest.TestCase):
 
 class RoundTests(unittest.TestCase):
     def setUp(self):
-        self.case = review.read(EXAMPLES / "pre-seed.json") | {"mode": "round", "stage": "seed"}
+        self.case = review.read(EXAMPLES / "pre-seed.json") | {
+            "mode": "round", "stage": "seed", "scores": True, "pricing": True}
         self.case_id, _ = review.prepare(self.case)
         self.decision = dict(bet="yes", call="unpriced", entry="Seed proposal, undated",
                              price="Need the offer and capital to reach a plant decision",
@@ -308,6 +309,29 @@ class RoundTests(unittest.TestCase):
             self.assertIn("Differentiation | 7/10", output)
             self.assertIn("Potential defensibility | 3/10", output)
             self.assertIn(case["stage"].capitalize() + " | Back the bet: yes | Cheque: unpriced", output)
+
+    def test_round_defaults_to_a_qualitative_vote(self):
+        case = {k: v for k, v in self.case.items() if k not in ("pricing", "scores")}
+        decision = {k: v for k, v in self.decision.items() if k not in ("call", "price")}
+        for scored in (False, True):
+            packet = case | {"scores": True} if scored else case
+            key, prompt = review.prepare(packet)
+            self.assertNotIn("Calculate the initial stake", prompt)
+            self.assertNotIn("call to invest", prompt)
+            answer = self.answer | {"decision": decision, "case_id": key}
+            if not scored:
+                idea = {k: v for k, v in answer["idea"].items() if k != "points"}
+                answer = dict(case_id=key, idea=idea, decision=decision)
+            result = review.check(answer, packet, key)
+            self.assertIn("Back the bet: yes", result)
+            self.assertEqual("/10" in result, scored)
+            self.assertNotIn("Cheque:", result)
+            self.assertNotIn("Price |", result)
+            for field in ("call", "price"):
+                with self.assertRaisesRegex(ValueError, "pricing"):
+                    review.check(answer | {"decision": decision | {field: self.decision[field]}}, packet, key)
+        with self.assertRaisesRegex(ValueError, "pricing"):
+            review.prepare(case | {"pricing": "false"})
 
     def test_investment_without_scores(self):
         case = self.case | {"scores": False, "stage": "pre-seed"}
