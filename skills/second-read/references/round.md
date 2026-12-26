@@ -19,11 +19,29 @@ For related bets, ask what each achieves alone and what becomes possible only to
 
 Give a **yes or no**, confidence, the best objection and one fact that would reverse the vote. Explain why the opportunity could matter enough to accept a substantial risk of failure. A worthwhile idea can receive a pass. Say whether the objection changes the idea, the choice of team or the cheque.
 
-At **pre-seed**, identify the insight or judgment the founders earned before forming the company. The round may buy the first scientific answer. At **seed**, look for a prediction, what happened and the expensive choice it changed. Eliminating a route can count. Changing the stage label alone changes no thesis marks.
+At **pre-seed**, ask why this particular team could see an important possibility early. The round can buy the first scientific answer. At **seed**, also look for a prediction, what happened and which choice changed. Eliminating a route can count. Changing the stage label alone changes no thesis marks.
+
+#### What would still distinguish them after a good investor helped everyone?
+
+Start with [Who Gets to Build](https://ahammadshibil.com/book/chapter-13/). Give a capable peer the same widely available tools and realistic coaching. Credit relationships or access the team earned itself. What did these people notice, try or bring together that the peer would likely miss? Why do they care enough to keep pursuing it if the first approach fails? A question they chose to work on before anyone rewarded it can be telling. A founder can be new to the field.
+
+Reconstruct **one choice** in the founder's terms. What did they expect and why? What surprised them? Which plausible alternative did they reject? How did they decide what to change or defend? Separate their original reasoning, advice they received and what they did independently after it. A sketch, a prior job, a recruit's account or a failed attempt can be enough. Leave missing steps open. Distinguish a founder account from an observer's interpretation.
+
+- **What I can coach.** Name one useful intervention you can actually offer, such as structuring a commercial conversation or teaching round economics. Say who can help and which choice remains with the founders. A gap that a hire, partner or facility must fill has a real cost and access risk. An introduction alone cannot fill it.
+- **What takes longer to develop.** Give more weight to evidence of choosing an important problem, reasoning through a difficult tradeoff, surfacing inconvenient facts or persuading a complementary builder to commit. Look for independent learning when the situation changes. These are working judgments about specific decisions. Avoid fixed character labels. Prestige, fluency, fast replies and agreement with an investor carry little weight alone.
+- **What would change my mind.** Ask one question before offering an answer. If useful, offer a competing explanation and see what the founder checks, rejects or applies elsewhere. A well-reasoned refusal can raise conviction. Repeating advice leaves learning open. One uncertain answer warrants curiosity. Repeatedly ignoring a material contradiction after a fair chance to address it warrants concern. Revisit that concern when contrary evidence appears.
+
+**Fictional example.** Two founders have no pricing model. Both get help interviewing a factory. One repeats the investor's suggestion to sell energy savings. The other learns that shutdowns dominate the bill, challenges the suggestion and asks a second plant when maintenance would change its buying decision. I can help both price a contract. The second founder gave me a reason to lean in. The first may simply have had fewer chances to investigate.
+
+Let the evidence change the vote. A distinctive choice can justify backing a founder before the first result. Discount a teachable gap when the team can close it in time. If the investor supplied the whole strategy, withhold credit for independent insight until the founders make a consequential choice of their own.
+
+In a short review give the strongest observation, help you could offer and what you would listen for next. Describe evidence as **positive** for a specific choice that raises conviction, **mixed** for conflicting observations, **concern** for a consequential pattern, or **unknown** when the record cannot distinguish these. Missing evidence lowers confidence. Keep the idea, science and cheque separate. No second meeting is required.
+
+#### What else could change the vote?
 
 Keep execution analysis proportional. Surface only the uncertainty that could change the investment decision in a short answer.
 
-1. **Team.** Who understands the constraint firsthand? What mistake could a well-funded rival repeat? Separate prior institutional work, committed access and capabilities the company must build. When a team looks thin, find one occasion before founding when a builder tried the best available alternative and discovered its limit. A failed attempt can establish insight. Distinguish missing notes from a missing capability.
+1. **Team.** Who owns the hardest remaining judgment? Separate prior institutional work, committed access and capabilities the company must build. When the record is thin, look for a time before founding when the team tried the best available alternative and discovered its limit.
 2. **Opening.** Why act now? Compare buying in with waiting or funding the alternative. Name the risk worth taking and what is lost if wrong.
 3. **Business.** Who integrates, pays and keeps the benefit? Could a partner capture most of it even after success? A valuable first asset alone can sustain a company.
 4. **Bridge.** What scarce capability survives the first project, including failure? Give a rival the public science, money and suppliers. What could it buy or bypass? Separate proposed and granted rights. For a market that needs several participants, name the smallest group that benefits together and why each would join first. A new market can start with one anchor user, an existing supply base or a scientific answer valuable before adoption. Challenge the company if every participant benefits only after everyone else commits.

@@ -15,7 +15,8 @@ ROUND = PRE_SEED.with_name("round.md")
 SECTORS = PRE_SEED.with_name("sectors.md")
 COMPANY_MODES = ("pre-seed", "round")
 IDEA_FIELDS = ("insight", "change", "value", "ceiling")
-DECISION_FIELDS = ("entry", "price", "team", "opening", "business", "bridge", "milestone", "timing", "reversal")
+DECISION_FIELDS = ("entry", "price", "opening", "business", "bridge", "milestone", "timing", "reversal")
+TEAM_FIELDS = ("judgment", "coaching", "revisit")
 AXES = ("science", "differentiation", "potential_defensibility")
 VERDICTS = ("supported", "partial", "contradicted", "unresolved")
 
@@ -86,6 +87,14 @@ Judge the named thesis or identify the main bet in business. Treat other bets se
 Then add a decision object. Set bet to yes or no and call to invest, pass or unpriced.
 A no requires pass. Use unpriced only for a yes without usable terms.
 Include nonempty strings named {", ".join(DECISION_FIELDS)}.
+Use an object for decision.team. Set signal to positive, mixed, concern or unknown
+for the evidence about the founders' judgment at entry. Give three short strings:
+- judgment: one founder choice, its reasoning, what they learned independently and
+  how much this changes your vote. Identify what remains unknown.
+- coaching: what help is realistically available and what the founders must own.
+- revisit: one question and the answer or action that would change your assessment.
+Give team its own evidence array of exact citations in the format below.
+Use [] only for unknown. Keep founder evidence separate from thesis marks.
 In entry identify the decision date, stage and limits of the record. In price explain
 the offered economics and your limit. In reversal give the one fact that would flip the vote.
 Include evidence inside decision as a nonempty array of exact citations, each formatted
@@ -211,6 +220,14 @@ def scorecard(answer, case):
             raise ValueError("a no on the founding bet requires a pass")
         if not all(text(decision.get(k)) for k in DECISION_FIELDS):
             raise ValueError("round decision needs " + ", ".join(DECISION_FIELDS))
+        team = decision.get("team")
+        if not isinstance(team, dict) or team.get("signal") not in ("positive", "mixed", "concern", "unknown"):
+            raise ValueError("team needs a positive, mixed, concern or unknown signal")
+        if not all(text(team.get(k)) for k in TEAM_FIELDS):
+            raise ValueError("team needs judgment, coaching and revisit")
+        team_refs = citations(team, case, allow_empty=team["signal"] == "unknown")
+        rows.append(f"Founder evidence | {team['signal']} | sources {', '.join(sorted(team_refs)) or '-'}")
+        rows.extend(f"{k.capitalize()} | {team[k]}" for k in TEAM_FIELDS)
         refs = citations(decision, case, allow_empty=False)
         rows.append(f"{case['stage'].capitalize()} | Back the bet: {decision['bet']} | "
                     f"Cheque: {decision['call']} | sources {', '.join(sorted(refs))}")

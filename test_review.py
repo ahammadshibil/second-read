@@ -255,7 +255,11 @@ class RoundTests(unittest.TestCase):
         self.decision = dict(bet="yes", call="unpriced", entry="Seed proposal, undated",
                              price="Need the offer and capital to reach a plant decision",
                              reversal="Pass if joint losses erase the savings",
-                             team="Builder unknown", business="Storage panels",
+                             team=dict(signal="unknown", evidence=[],
+                                       judgment="No account of who chose this design.",
+                                       coaching="I can introduce a plant manager. The founders must choose what to learn.",
+                                       revisit="What would make you keep a sealed panel?"),
+                             business="Storage panels",
                              opening="Factory requires 12% savings at equal uptime",
                              bridge="Panel access alone leaves rivals free to copy",
                              milestone="Maintenance costs at equal uptime",
@@ -263,6 +267,34 @@ class RoundTests(unittest.TestCase):
                              evidence=[{"source": "team", "quote": "No company prototype or sales."}])
         self.answer = review.read(EXAMPLES / "pre-seed-answer.json") | {
             "case_id": self.case_id, "decision": self.decision}
+
+    def test_founder_observation_is_separate_from_the_vote_and_scores(self):
+        source = "I kept the cheaper design after the plant showed me its repair logs."
+        case = self.case | {"sources": self.case["sources"] | {"meeting": source}}
+        key, prompt = review.prepare(case)
+        self.assertIn("decision.team", prompt)
+        self.assertIn("Who Gets to Build", prompt)
+        for signal in ("positive", "mixed", "concern", "unknown"):
+            team = self.decision["team"] | {"signal": signal}
+            if signal != "unknown":
+                team.update(judgment="The founder used plant records to make a design choice.",
+                            evidence=[{"source": "meeting", "quote": source}])
+            answer = self.answer | {"case_id": key, "decision": self.decision | {"team": team}}
+            result = review.check(answer, case, key)
+            self.assertIn("Founder evidence | " + signal, result)
+            self.assertIn("sources meeting" if team["evidence"] else "sources -", result)
+            self.assertIn(team["coaching"], result)
+            self.assertIn(team["revisit"], result)
+            self.assertIn("Ambition | 6/10", result)
+            self.assertIn("Back the bet: yes", result)
+
+    def test_founder_claim_needs_its_own_quotes_and_a_way_to_reconsider(self):
+        for delta in ({"signal": "uncoachable"}, {"signal": "concern"}, {"signal": "mixed"},
+                      {"signal": "positive"}, {"judgment": ""}, {"coaching": " "}, {"revisit": None},
+                      {"signal": "positive", "evidence": [{"source": "team", "quote": "Open to advice"}]}):
+            team = self.decision["team"] | delta
+            with self.subTest(delta=delta), self.assertRaises(ValueError):
+                review.check(self.answer | {"decision": self.decision | {"team": team}}, self.case, self.case_id)
 
     def test_round_label_does_not_move_marks(self):
         early = self.case | {"stage": "pre-seed"}

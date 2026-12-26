@@ -20,6 +20,8 @@ Read [What counts as progress in this sector?](references/sectors.md) for those 
 
 For pre-seed, seed and historical reviews, read [Would you invest?](references/round.md). Open with the idea. What becomes possible if the advance works, for whom and at what scale? Give the verdict on the idea before the team and cheque. When asked for scores use the [thesis scorecard](references/pre-seed.md) for ambition, science, differentiation and potential defensibility. Give proof today separately. For related bets, explain what each achieves alone and what only the combination could unlock.
 
+For the founder vote, reconstruct one decision in the founders' own terms. Say what would distinguish them after a capable peer got the same help, what you could coach and what you would ask next. Treat the assessment as revisable. Use the round guide for founder reviews even if no cheque is being discussed.
+
 For an investment decision without scores use round mode with `"scores": false`. Save votes before seeing later evidence. Use `python scripts/review.py --backtest votes.json committee.json` to compare maps keyed by the same round IDs. Use invest or pass, unpriced for a positive thesis with no offer, and null for an unknown committee decision. Agreement measures alignment with the committee. Assess realized returns separately. Only if requested, `--forecast before.json after.json outcomes.json` compares whole percentages against 1, 0 or null.
 
 ## Check the quotes
