@@ -12,13 +12,13 @@ Check my claims against exact quotes and numbers, trace independent sources,
 and give the strongest counterargument and what would change the decision.
 For deep tech, trace the science to the product and the advantage the
 company controls. Apply the sector guidance to what the customer buys.
-For pre-seed and seed, judge the idea first. What becomes possible if the
-breakthrough works, who benefits, and how much? Is it worth pursuing?
-What did the founders see for themselves? Reconstruct one choice.
-What could I coach? What would still distinguish them if a peer got the same help?
-What would change my view? Then vote yes or no on backing this team at entry.
-Keep it qualitative. Only include scores or deal terms if I ask for them.
-Report current proof separately.
+For an early company, start with what the founders see and why it matters.
+What could change for an industry if they are right? Separate their claims
+from your own ideas. Trace one choice and any change in how they think.
+What could this investor help them become? What remains theirs to figure out?
+What could we miss by passing? How could the same facts fool us into investing?
+Would you back them today? Give a yes or no, why, and what would change it.
+Use observations in place of ratings. Only score or discuss terms on request.
 If the link won't open, say so and use those steps. If I haven't shared
 anything to review yet, ask me for it.
 ```
@@ -43,17 +43,19 @@ Return one short review. If the user supplies multiple answers, check their quot
 
 ## Deep-tech investing
 
+For an early company, use [the seven questions](#would-i-back-these-founders) below to write one short note. The founder's own reasoning, your interpretation and the possibility you imagine should be distinguishable.
+
 **For a historical investment review**, start with the original offer, memo and meeting notes. Keep later reports separate until you save the votes.
 
 ```text
 Use Second Read at https://github.com/ahammadshibil/second-read.
 First judge the idea. What would the best alternative still leave impossible?
 Give the upside before opening the team, traction and financing records.
-Which decision was theirs? What help could I offer and what would remain hard?
+Which decision was theirs? What changed in how they thought? What could I help with?
 Would you have backed the founders at pre-seed? Vote yes or no using only
 what was knowable then. Leave out pricing and numerical ratings.
 What could make this a great investment even if the first plan is late?
-What would make you pass even if the science works? Record each decision
+What would a pass miss? How could the same evidence mislead us? Save the vote
 before opening later reports. Compare with actual decisions.
 Never use deadline accuracy to grade the investment.
 ```
@@ -71,7 +73,9 @@ Compare it with the best alternative. Separate technical differentiation,
 defensibility and adoption. What could this round prove that changes the deal?
 For pre-seed or seed, judge the idea and say whether you would back the team.
 Separate what founders learned on their own from advice they received.
-What can I coach, what takes longer to develop and what would change my view?
+How have their choices changed? What would realistic investor help change?
+Weigh the risk of missing an outlier against the risk of fooling ourselves.
+Explain the vote and what could reverse it.
 Discuss ambition, science, differentiation and potential defensibility.
 Show current evidence separately. Keep scores and deal terms optional.
 If the link fails, apply those questions directly.
@@ -140,57 +144,58 @@ Read the examples below as investor questions. The links explain methods and dis
 
 **Conclude with one immediate funding decision and a separate verdict for each material bet.** State what failure would invalidate the mechanism, what would change the engineering plan and what could leave a viable product with weak economics. Pick the earliest decisive record or outside judgment. A later qualification can wait when this round buys feasibility.
 
-## Should we have invested at pre-seed?
+## Would I back these founders?
 
-Use only evidence available at entry. First judge the idea, then decide whether you would back these founders. Give a qualitative answer by default. Omit scores, cheque sizes, valuations, ownership maths and return scenarios unless the user specifically asks for them. These questions draw on [Deeptech in First Principles](https://ahammadshibil.com/book/), especially [The Two Frontiers](https://ahammadshibil.com/book/chapter-2/) and [The Product That Builds the Next Product](https://ahammadshibil.com/book/chapter-9/).
+For pre-seed and seed, use only what was knowable at the decision date. Write a short investment note. Start with the idea, show a founder choice, weigh the cost of being wrong in both directions and give a **yes or no**. Use the questions below to reason. Combine related answers in the note. Keep scores and deal terms for explicit requests.
 
-### 1. Is the idea worth pursuing?
+### What do the founders see that others might miss?
 
-Answer **yes, no or unclear** before considering the team, patents, traction, schedule or price. Spend the opening paragraph on the strongest version of the idea. Imagine competent builders. Grant only the proposed breakthrough. Keep the rest of the world realistic. If the records are separable, write down the idea verdict from the technical proposal and user context first. Revisit it only when later material changes the premise or its consequences. Disclose when you already know the outcome.
+State their view of how the world works in words they would recognise. What do capable people in this field assume, and why might they reasonably disagree? Distinguish what the founders said, what their choices suggest and what you added. An insight can be valuable even when others share it. If you supplied the boldest part of the story, say so.
 
-- **Insight.** What does the field take for granted? Why might that assumption be wrong now? Separate the founders' claim, prior work and your own extrapolation. A new combination of known technologies can change what is possible.
-- **Change.** Compare two futures at the same horizon. Let the best alternative improve too. What becomes possible for the first time, for whom, and what threshold changes their choices? Look for demand currently suppressed by cost, performance or access. A small current market can be the consequence of the constraint.
-- **Value.** Describe the smallest meaningful win and the largest consequence the idea can support. Estimate the gain per person, program or system and how far it could extend. Use a threshold, range or explicit conditional argument when quantities are unknown. Separate the benefit to users from what the company could retain.
-- **Ceiling.** What else must be true for the larger outcome? Name the next bottleneck and the fact that would shrink the upside even after technical success. A single use can be extraordinary. If a platform matters, what becomes possible on the next use?
+### Why is this an important company to build?
 
-For related bets, ask what each achieves alone and what becomes possible only together. Name the dependency connecting them. Count the shared benefit once. A company's central idea may be the combination. Never average its components.
+Who is stuck today and what does that cost them? Let the best alternative keep improving. What would still be impossible, unaffordable or inaccessible? A small market can reflect a binding constraint. Say whether the idea is worth pursuing (**yes, no or unclear**) before considering pedigree, traction, ownership or timetable. Use separate records if available. Reopen the idea verdict when evidence changes the premise or its consequences.
 
-**Fictional example.** Two teams halve the power required by a computing component. At one site it draws 2 W in a 100 W system. The change saves 1 W. At another it draws 8 W in a 12 W device that must fit an 8 W limit to operate without a cable. Here the same advance could enable a portable device. Ask which task becomes possible away from a socket and whether another constraint still prevents it. The better staffed team could have the smaller idea.
+### How extraordinary could the outcome be?
 
-### 2. Would I back these founders?
+Grant only the central advance. Keep everything else realistic. Trace the smallest meaningful benefit to the largest change it could plausibly cause. Could an excluded user participate, an incumbent lose a structural advantage or a new industry form? Name the next bottleneck. One use can matter enormously. Separate the value created for others from what the company might keep.
 
-Give a **yes or no**, confidence, the best objection and one fact that would reverse the vote. Explain why the opportunity could matter enough to accept a substantial risk of failure. A worthwhile idea can receive a pass. Say whether the objection changes the idea, the choice of team or the investment decision.
+For related bets, explain what each can achieve alone and what only their combination enables. Identify the shared constraint and count the benefit once. What survives if the first approach fails? Give a capable rival the same widely available science, tools and suppliers. Ask what they could buy or bypass. Distinguish proposed rights from rights already held.
 
-At **pre-seed**, ask why this particular team could see an important possibility early. The round can buy the first scientific answer. At **seed**, also look for a prediction, what happened and which choice changed. Eliminating a route can count. Changing the stage label alone changes no thesis marks.
+**Fictional example.** Halving the power draw of one component barely changes one factory's electricity bill. In a portable instrument the same advance might let a clinician work away from a power socket. The larger opportunity depends on whether power was the reason the instrument could not travel. Ask what else would still keep it in the hospital.
 
-#### What would still distinguish them after a good investor helped everyone?
+### Why these people, and how are they changing?
 
-Start with [Who Gets to Build](https://ahammadshibil.com/book/chapter-13/). Give a capable peer the same widely available tools and realistic coaching. Credit relationships or access the team earned itself. What did these people notice, try or bring together that the peer would likely miss? Why do they care enough to keep pursuing it if the first approach fails? A question they chose to work on before anyone rewarded it can be telling. A founder can be new to the field.
+Reconstruct one choice in the founder's terms. What experience drew them to this problem? What did they try before anyone rewarded them? Which attractive alternative did they reject or defend, at what cost and why? Credit access they earned. A previous job, a failed attempt, a sketch or a recruit's account can be enough. Leave motivation open when the evidence ends. Avoid guessing from biography, confidence, sacrifice or fluency.
 
-Reconstruct **one choice** in the founder's terms. What did they expect and why? What surprised them? Which plausible alternative did they reject? How did they decide what to change or defend? Separate their original reasoning, advice they received and what they did independently after it. A sketch, a prior job, a recruit's account or a failed attempt can be enough. Leave missing steps open. Distinguish a founder account from an observer's interpretation.
+Compare the same person's earlier and later questions or decisions when the record allows. What did they notice, reconsider, defend or apply independently in a new setting? Who suggested the change? Consider other explanations, including coaching, better resources or a rehearsed pitch. Label retrospective testimony. A single snapshot can show judgment while leaving development over time unknown. At seed, look for a prediction and the choice it changed. At pre-seed, the first scientific answer can still lie ahead.
 
-- **What I can coach.** Name one useful intervention you can actually offer, such as structuring a commercial conversation or teaching round economics. Say who can help and which choice remains with the founders. A gap that a hire, partner or facility must fill has a real cost and access risk. An introduction alone cannot fill it.
-- **What takes longer to develop.** Give more weight to evidence of choosing an important problem, reasoning through a difficult tradeoff, surfacing inconvenient facts or persuading a complementary builder to commit. Look for independent learning when the situation changes. These are working judgments about specific decisions. Avoid fixed character labels. Prestige, fluency, fast replies and agreement with an investor carry little weight alone.
-- **What would change my mind.** Ask one question before offering an answer. If useful, offer a competing explanation and see what the founder checks, rejects or applies elsewhere. A well-reasoned refusal can raise conviction. Repeating advice leaves learning open. One uncertain answer warrants curiosity. Repeatedly ignoring a material contradiction after a fair chance to address it warrants concern. Revisit that concern when contrary evidence appears.
+Replace grades and personality labels with an observation, your interpretation and a plausible alternative. A well-reasoned refusal can increase conviction. A missing account lowers certainty about what happened. It says little about a person's capacity to learn.
 
-**Fictional example.** Two founders have no pricing model. Both get help interviewing a factory. One repeats the investor's suggestion to sell energy savings. The other learns that shutdowns dominate the bill, challenges the suggestion and asks a second plant when maintenance would change its buying decision. I can help both price a contract. The second founder gave me a reason to lean in. The first may simply have had fewer chances to investigate.
+### What could this investor help them become?
 
-Let the evidence change the vote. A distinctive choice can justify backing a founder before the first result. Discount a teachable gap when the team can close it in time. If the investor supplied the whole strategy, withhold credit for independent insight until the founders make a consequential choice of their own.
+Compare the likely path without our help to the path with one intervention we can credibly offer. What becomes possible sooner or on better terms? Say whether losing that help changes the vote. If the investor's capabilities are unknown, make the contribution conditional. Never assume an introduction secures commitment or a facility is accessible just because it exists.
 
-In a short review give the strongest observation, help you could offer and what you would listen for next. Describe evidence as **positive** for a specific choice that raises conviction, **mixed** for conflicting observations, **concern** for a consequential pattern, or **unknown** when the record cannot distinguish these. Missing evidence lowers confidence. Keep the founder judgment separate from the science. No second meeting is required.
+Distinguish teachable skills from harder judgments the team must own. Give a capable peer the same help. What would still distinguish these founders? A coach can rehearse a customer interview. Choosing which problem deserves years of work, disclosing an inconvenient fact or persuading a complementary builder to join can take longer to develop. Keep the judgment revisable.
 
-#### What else could change the vote?
+**Fictional example.** Two founders take the same advice to interview factory managers. One repeats the investor's pitch about saving power. The other hears that shutdowns dominate the bill and asks another plant when downtime would justify replacing equipment. I would help either founder price a contract. The second gave me a reason to believe they could improve the original idea themselves. The first may simply have had fewer chances to investigate.
 
-Keep execution analysis proportional. Surface only the uncertainty that could change the investment decision in a short answer.
+### What might we be getting wrong?
 
-1. **Team.** Who owns the hardest remaining judgment? Separate prior institutional work, committed access and capabilities the company must build. When the record is thin, look for a time before founding when the team tried the best available alternative and discovered its limit.
-2. **Opening.** Why act now? Compare buying in with waiting or funding the alternative. Name the risk worth taking and what is lost if wrong.
-3. **Business.** Who integrates, pays and keeps the benefit? Could a partner capture most of it even after success? A valuable first asset alone can sustain a company.
-4. **Bridge.** What scarce capability survives the first project, including failure? Give a rival the public science, money and suppliers. What could it buy or bypass? Separate proposed and granted rights. For a market that needs several participants, name the smallest group that benefits together and why each would join first. A new market can start with one anchor user, an existing supply base or a scientific answer valuable before adoption. Challenge the company if every participant benefits only after everyone else commits.
-5. **Milestone.** Identify one decisive unresolved question, the qualified judge and what changes after a positive, negative or ambiguous answer. A specialist can be the right judge years before a customer. A purchase, proof of use and repeat demand answer different questions.
-6. **Timing.** Distinguish a condition for closing from what this round buys and what can wait. Check the cost and access to reach the next meaningful decision under a realistic delay. Who covers the gap? Judge whether the idea is worth funding even if the first timetable slips.
+- **If we pass and they become exceptional**, which clue available today did we misunderstand? Trace how it could matter. Keep this scenario hypothetical, even for a famous company.
+- **If we invest and regret it**, how could the same evidence be true and the company still disappoint? Give the strongest competing explanation. A brilliant idea can benefit someone else. A market needing several participants may have no viable first group even if everyone eventually benefits.
 
-End with what stands out, what you could coach and the observation that would change your vote. A question about backing a company is enough to make this call without discussing deal terms.
+Use the same evidence and horizon on both sides. Never import later outcomes to make a story work.
+
+**Fictional example.** If we pass on the second founder, we could miss a business built around keeping factories running. If we invest, we could mistake one manager's frustration for a problem that changes how plants buy equipment. I would back the founder's willingness to follow the evidence. I would reconsider if plants already handle those shutdowns during scheduled maintenance. My next question would be which purchase the last unexpected shutdown changed.
+
+### Would we back them today, and why?
+
+Choose a side at the review date. Explain which argument wins, what we lose by waiting and what risk is worth taking. Separate a concern about the idea from a concern about this team. Cover an execution issue only when it changes the vote. Distinguish what must already be true from what backing the team could let them discover. A specialist may be the right judge years before a buyer.
+
+End with one question that separates the competing explanations. Name the observation that would reverse your vote and what remains open if the answer is ambiguous. A second meeting is optional. Disclose prior familiarity and missing evidence.
+
+These questions draw on [Deeptech in First Principles](https://ahammadshibil.com/book/), especially [The Two Frontiers](https://ahammadshibil.com/book/chapter-2/), [The Product That Builds the Next Product](https://ahammadshibil.com/book/chapter-9/) and [Who Gets to Build](https://ahammadshibil.com/book/chapter-13/).
 
 ### Replay an investment decision
 
@@ -365,7 +370,9 @@ Use `"mode": "round"` for a qualitative decision. By default the reviewer gives 
 
 Opt in separately with `"scores": true` for thesis marks or `"pricing": true` for a deal review. Pricing requires `decision.call` (`invest`, `pass` or `unpriced`) and a `decision.price` explanation. A negative founding vote requires a pass. Leave missing terms open unless asked to propose them. The dedicated `pre-seed` scorecard mode still produces scores.
 
-In round mode, `decision.team` now takes an object in place of the old text field. Give a provisional `signal` (`positive`, `mixed`, `concern` or `unknown`), short strings for `judgment`, `coaching` and `revisit`, and its own `evidence` array of source and quote pairs. Only `unknown` permits an empty array. The checker verifies quotes and fields. The investor decides how much weight each observation deserves. Regenerate earlier round answers.
+Regenerate older round answers. In `decision.team`, replace the old `signal` rating with an account of a choice (`judgment`) and change over time (`growth`). Use `null` for either when the record is insufficient. Include `coaching`, `revisit` and an `evidence` array of exact source and quote pairs. Only two null observations permit an empty array.
+
+The decision now asks for `miss` (what a pass could overlook) and `countercase` (how backing the team could go wrong) in place of required milestone and timing fields. Explain the vote in `opening` and what could change it in `reversal`. The checker verifies fields and quotes. You judge whether the cited evidence warrants the interpretation.
 
 When scoring, both company modes ask for two top-level text fields before the marks. Use `comparison` for the product, buyer, alternative and unit of value. Use `limit` for what the evidence supports and where it could fail to transfer. The guide is included in the prompt. No network access is needed. Regenerate prior deep-tech, pre-seed and round answers when the prompt changes.
 

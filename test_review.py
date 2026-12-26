@@ -256,15 +256,14 @@ class RoundTests(unittest.TestCase):
         self.decision = dict(bet="yes", call="unpriced", entry="Seed proposal, undated",
                              price="Need the offer and capital to reach a plant decision",
                              reversal="Pass if joint losses erase the savings",
-                             team=dict(signal="unknown", evidence=[],
-                                       judgment="No account of who chose this design.",
+                             team=dict(judgment=None, growth=None, evidence=[],
                                        coaching="I can introduce a plant manager. The founders must choose what to learn.",
                                        revisit="What would make you keep a sealed panel?"),
                              business="Storage panels",
                              opening="Factory requires 12% savings at equal uptime",
                              bridge="Panel access alone leaves rivals free to copy",
-                             milestone="Maintenance costs at equal uptime",
-                             timing="Wait for the comparison before financing expansion",
+                             miss="We could overlook how downtime keeps small plants out of this market.",
+                             countercase="The supplier could give the same service access to every competitor.",
                              evidence=[{"source": "team", "quote": "No company prototype or sales."}])
         self.answer = review.read(EXAMPLES / "pre-seed-answer.json") | {
             "case_id": self.case_id, "decision": self.decision}
@@ -275,24 +274,37 @@ class RoundTests(unittest.TestCase):
         key, prompt = review.prepare(case)
         self.assertIn("decision.team", prompt)
         self.assertIn("Who Gets to Build", prompt)
-        for signal in ("positive", "mixed", "concern", "unknown"):
-            team = self.decision["team"] | {"signal": signal}
-            if signal != "unknown":
-                team.update(judgment="The founder used plant records to make a design choice.",
-                            evidence=[{"source": "meeting", "quote": source}])
-            answer = self.answer | {"case_id": key, "decision": self.decision | {"team": team}}
-            result = review.check(answer, case, key)
-            self.assertIn("Founder evidence | " + signal, result)
-            self.assertIn("sources meeting" if team["evidence"] else "sources -", result)
-            self.assertIn(team["coaching"], result)
-            self.assertIn(team["revisit"], result)
-            self.assertIn("Ambition | 6/10", result)
-            self.assertIn("Back the bet: yes", result)
+        team = self.decision["team"] | dict(
+            judgment="The founder used plant records to defend a choice.",
+            evidence=[{"source": "meeting", "quote": source}])
+        answer = self.answer | {"case_id": key, "decision": self.decision | {"team": team}}
+        result = review.check(answer, case, key)
+        self.assertIn("sources meeting", result)
+        self.assertIn(team["judgment"], result)
+        self.assertIn("Change over time | Not established", result)
+        self.assertIn(team["coaching"], result)
+        self.assertIn(team["revisit"], result)
+        self.assertIn("Ambition | 6/10", result)
+        self.assertIn("Back the bet: yes", result)
+
+    def test_change_can_be_documented_in_one_dated_account(self):
+        source = "In May I asked about power. By June I asked what a shutdown cost."
+        case = self.case | {"sources": {"meeting": source, **self.case["sources"]}}
+        key, _ = review.prepare(case)
+        team = self.decision["team"] | dict(
+            growth="The founder reports changing the question from power to downtime.",
+            evidence=[{"source": "meeting", "quote": source}])
+        answer = self.answer | {"case_id": key, "decision": self.decision | {"team": team}}
+        self.assertIn(team["growth"], review.check(answer, case, key))
+        for field in ("growth", "judgment"):
+            incomplete = {k: v for k, v in team.items() if k != field}
+            with self.assertRaises(ValueError):
+                review.check(answer | {"decision": self.decision | {"team": incomplete}}, case, key)
 
     def test_founder_claim_needs_its_own_quotes_and_a_way_to_reconsider(self):
-        for delta in ({"signal": "uncoachable"}, {"signal": "concern"}, {"signal": "mixed"},
-                      {"signal": "positive"}, {"judgment": ""}, {"coaching": " "}, {"revisit": None},
-                      {"signal": "positive", "evidence": [{"source": "team", "quote": "Open to advice"}]}):
+        for delta in ({"signal": "positive"}, {"growth": "Learned rapidly"}, {"growth": " "},
+                      {"judgment": "Original thinker"}, {"judgment": ""}, {"coaching": " "}, {"revisit": None},
+                      {"judgment": "Reconsidered", "evidence": [{"source": "team", "quote": "Open to advice"}]}):
             team = self.decision["team"] | delta
             with self.subTest(delta=delta), self.assertRaises(ValueError):
                 review.check(self.answer | {"decision": self.decision | {"team": team}}, self.case, self.case_id)
@@ -320,9 +332,17 @@ class RoundTests(unittest.TestCase):
             self.assertNotIn("call to invest", prompt)
             answer = self.answer | {"decision": decision, "case_id": key}
             if not scored:
-                idea = {k: v for k, v in answer["idea"].items() if k != "points"}
+                idea = {k: v for k, v in answer["idea"].items() if k not in ("points", "confidence")}
                 answer = dict(case_id=key, idea=idea, decision=decision)
             result = review.check(answer, packet, key)
+            if not scored:
+                self.assertNotIn(" confidence", result)
+                self.assertNotIn("Set signal", prompt)
+            for field in ("miss", "countercase"):
+                self.assertIn(decision[field], result)
+                self.assertLess(result.index(decision[field]), result.index("Back the bet:"))
+                with self.assertRaises(ValueError):
+                    review.check(answer | {"decision": decision | {field: ""}}, packet, key)
             self.assertIn("Back the bet: yes", result)
             self.assertEqual("/10" in result, scored)
             self.assertNotIn("Cheque:", result)
@@ -340,7 +360,7 @@ class RoundTests(unittest.TestCase):
         self.assertNotIn("Pre-seed deep-tech scorecard", prompt)
         self.assertNotIn("Include one object per axis", prompt)
         for bet, call in [("yes", "invest"), ("yes", "pass"), ("yes", "unpriced"), ("no", "pass")]:
-            idea = {k: v for k, v in self.answer["idea"].items() if k != "points"}
+            idea = {k: v for k, v in self.answer["idea"].items() if k not in ("points", "confidence")}
             answer = {"case_id": key, "idea": idea, "decision": self.decision | {"bet": bet, "call": call}}
             result = review.check(answer, case, key)
             self.assertIn(f"Back the bet: {bet} | Cheque: {call}", result)
@@ -386,8 +406,8 @@ class RoundTests(unittest.TestCase):
                 review.prepare(self.case | {"stage": stage})
         for change in ({"call": "advance"}, {"call": "hold"}, {"bet": "maybe"},
                        {"bet": "no", "call": "invest"}, {"bet": "no", "call": "unpriced"},
-                       {"price": ""}, {"reversal": ""}, {"entry": ""}, {"team": " "}, {"milestone": None},
-                       {"opening": ""}, {"bridge": None}, {"business": ""}, {"timing": 4}, {"evidence": []},
+                       {"price": ""}, {"reversal": ""}, {"entry": ""}, {"team": " "}, {"miss": None},
+                       {"opening": ""}, {"bridge": None}, {"business": ""}, {"countercase": 4}, {"evidence": []},
                        {"evidence": [{"source": "team", "quote": "Fully funded"}]}):
             with self.subTest(change=change), self.assertRaises(ValueError):
                 review.check(self.answer | {"decision": self.decision | change},
