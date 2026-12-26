@@ -287,6 +287,37 @@ class RoundTests(unittest.TestCase):
         self.assertIn("Ambition | 6/10", result)
         self.assertIn("Back the bet: yes", result)
 
+    def test_both_perspectives_start_from_one_checked_passage_before_either_vote(self):
+        quote = "A fitter offered her weekend to inspect our drawing after I showed her the repair logs."
+        case = dict(mode="round", stage="pre-seed", company=self.case["company"],
+                    sources=self.case["sources"] | {"interview": quote})
+        key, _ = review.prepare(case)
+        citation = {"source": "interview", "quote": quote}
+        idea = {k: v for k, v in self.answer["idea"].items() if k not in ("points", "confidence")}
+        decision = {k: v for k, v in self.decision.items() if k not in ("call", "price")}
+        decision.update(
+            evidence=[citation, *decision["evidence"]],
+            miss="The founder could bring repair expertise into design before hiring a team.",
+            countercase="The fitter may be doing a friend a favour.",
+            team=decision["team"] | dict(judgment="Used repair logs to interest a fitter.", evidence=[citation]))
+        answer = dict(case_id=key, idea=idea, decision=decision)
+        for vote in ("yes", "no"):
+            opening = ("Worth risking a one-off favour." if vote == "yes"
+                       else "The case depends too heavily on continued access.")
+            result = review.check(answer | {"decision": decision | dict(bet=vote, opening=opening)}, case, key)
+            self.assertEqual(result.count(quote), 1)
+            for field in ("miss", "countercase"):
+                self.assertLess(result.index(quote), result.index(decision[field]))
+                self.assertLess(result.index(decision[field]), result.index("Back the bet: " + vote))
+            self.assertIn(opening, result)
+            self.assertIn("Change over time | Not established", result)
+        duplicate = "  " + decision["miss"].upper() + "  "
+        with self.assertRaisesRegex(ValueError, "distinct"):
+            review.check(answer | {"decision": decision | dict(countercase=duplicate)}, case, key)
+        with self.assertRaisesRegex(ValueError, "quote"):
+            changed = [citation | dict(quote="The fitter joined full time."), *decision["evidence"][1:]]
+            review.check(answer | {"decision": decision | dict(evidence=changed)}, case, key)
+
     def test_change_can_be_documented_in_one_dated_account(self):
         source = "In May I asked about power. By June I asked what a shutdown cost."
         case = self.case | {"sources": {"meeting": source, **self.case["sources"]}}

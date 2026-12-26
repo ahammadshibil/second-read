@@ -6,7 +6,7 @@ If the user has provided material, review it now. If they have only shared this 
 
 ## Give one answer
 
-For an early team, use the seven questions under “Would I back these founders?” Write one short note. Separate the founders' beliefs from your extrapolation. Explain the industry consequence, one founder choice, how their thinking has changed if known, and what realistic investor help could change. Use observations in place of ratings. Weigh what passing could miss against how the same evidence could fool us into investing. Give a yes or no, why and what would change it.
+For an early team, use the seven questions under “Would I back these founders?” Write one short note. Start with the idea and what it could change for the industry. Separate the founders' beliefs from your own extrapolation. Distinguish observed growth from what the founders might become with or without investor help. Quote a founder choice if available. Give the outlier case and the skeptical case from the same passage before voting. Name the assumption that decides your yes or no, the uncertainty you would accept and what would change your mind.
 
 For scientific or engineering companies, apply the deep-tech and sector guidance below. At pre-seed and seed, start with the idea. What becomes possible and who benefits if the advance works? Then say whether you would back the founders. Give a qualitative answer by default. Include scores or deal terms only when specifically requested. Keep ambition, science, differentiation and potential defensibility separate from proof today. Keep ordinary reviews brief.
 
@@ -174,7 +174,7 @@ Read the examples below as investor questions. The links explain methods and dis
 
 ## Would I back these founders?
 
-For pre-seed and seed, use only what was knowable at the decision date. Write a short investment note. Start with the idea, show a founder choice, weigh the cost of being wrong in both directions and give a **yes or no**. Use the questions below to reason. Combine related answers in the note. Keep scores and deal terms for explicit requests.
+For pre-seed and seed, use only what was knowable at the decision date. Write one short note. Open with the idea, then show **one observation, two readings and a vote**. Draft the outlier and skeptical cases separately from the same record before deciding. Give each a sentence or two. Use the questions below to reason and include only what matters to the vote. Keep scores and deal terms for explicit requests.
 
 ### What do the founders see that others might miss?
 
@@ -194,11 +194,15 @@ For related bets, explain what each can achieve alone and what only their combin
 
 ### Why these people, and how are they changing?
 
-Reconstruct one choice in the founder's terms. What experience drew them to this problem? What did they try before anyone rewarded them? Which attractive alternative did they reject or defend, at what cost and why? Credit access they earned. A previous job, a failed attempt, a sketch or a recruit's account can be enough. Leave motivation open when the evidence ends. Avoid guessing from biography, confidence, sacrifice or fluency.
+Look for a choice the founder made before success could explain it. A failed attempt, an old sketch or a colleague's account can be enough. Follow whichever questions illuminate that choice. Leave gaps open.
 
-Compare the same person's earlier and later questions or decisions when the record allows. What did they notice, reconsider, defend or apply independently in a new setting? Who suggested the change? Consider other explanations, including coaching, better resources or a rehearsed pitch. Label retrospective testimony. A single snapshot can show judgment while leaving development over time unknown. At seed, look for a prediction and the choice it changed. At pre-seed, the first scientific answer can still lie ahead.
+- **Earned insight.** What did they repeatedly encounter that a capable newcomer might miss? Trace the experience to a decision. A job title alone tells us little.
+- **Problem choice.** What other worthwhile problem could they have pursued? Why did this constraint deserve years of their time? Would the problem still matter if their favourite approach failed?
+- **Independent judgment.** What was the strongest expert objection? Where did they accept it, push back or ask a better question? Give credit for the reasoning either way.
+- **Drawing people in.** Who chose to contribute scarce time, access or responsibility before the team had much to offer? What persuaded them? Separate an introduction, an offer and a commitment. Account for prior relationships and unequal access to networks.
+- **Learning.** Compare the same person's choices before and after feedback. How much did they learn in the time and opportunities available? Who supplied the insight, and could they apply it elsewhere? Consider coaching, resources and rehearsal. Label retrospective testimony. One snapshot leaves the rate of learning unknown.
 
-Replace grades and personality labels with an observation, your interpretation and a plausible alternative. A well-reasoned refusal can increase conviction. A missing account lowers certainty about what happened. It says little about a person's capacity to learn.
+Connect the most telling choice to the scale of the ambition. If the founder kept developing this ability, what harder problem might they eventually handle? State the assumption behind that possibility. Keep it separate from observed growth. Avoid personality grades and predictions based on confidence, polish or pedigree. At seed, look for a prediction and the choice it changed. At pre-seed, the first scientific answer can still lie ahead.
 
 ### What could this investor help them become?
 
@@ -208,18 +212,24 @@ Distinguish teachable skills from harder judgments the team must own. Give a cap
 
 **Fictional example.** Two founders take the same advice to interview factory managers. One repeats the investor's pitch about saving power. The other hears that shutdowns dominate the bill and asks another plant when downtime would justify replacing equipment. I would help either founder price a contract. The second gave me a reason to believe they could improve the original idea themselves. The first may simply have had fewer chances to investigate.
 
-### What might we be getting wrong?
+### How could two investors read the same evidence?
 
-- **If we pass and they become exceptional**, which clue available today did we misunderstand? Trace how it could matter. Keep this scenario hypothetical, even for a famous company.
-- **If we invest and regret it**, how could the same evidence be true and the company still disappoint? Give the strongest competing explanation. A brilliant idea can benefit someone else. A market needing several participants may have no viable first group even if everyone eventually benefits.
+Quote one short passage with its source. Prefer a founder choice. If the record contains only an idea, use that and leave founder judgment open. Give both perspectives the same evidence, time horizon and strongest alternative. Build each from the record without assuming the other's conclusion.
 
-Use the same evidence and horizon on both sides. Never import later outcomes to make a story work.
+- **Outlier case.** What would we regret overlooking if we passed? Explain how a small clue could reveal unusual judgment, what that might let the founders attempt next and how it could change an industry. Make the strongest case that survives without borrowed prestige, a perfect execution plan or hindsight.
+- **Skeptical case.** How could we invest for the wrong reason even if the observation is true? Give a specific rival explanation. Could a capable peer do the same, or could someone else capture the benefit? Explain where the attractive story outruns the facts. Missing late-stage proof alone says little at formation.
 
-**Fictional example.** If we pass on the second founder, we could miss a business built around keeping factories running. If we invest, we could mistake one manager's frustration for a problem that changes how plants buy equipment. I would back the founder's willingness to follow the evidence. I would reconsider if plants already handle those shutdowns during scheduled maintenance. My next question would be which purchase the last unexpected shutdown changed.
+These are two perspectives in one review. For independent drafts, give separate readers or fresh chats the same dated record and one question each. Keep the other draft and the vote hidden until both are saved. Never claim independent reviews from a single chat.
+
+**Fictional example.** A founder's notebook says, “I took the energy savings off the first slide and asked the next plant to show me its last unplanned stop.”
+
+- **Outlier case.** The founder followed a clue that could open up factories where cheap power makes the original pitch irrelevant. A design that keeps production running could change which plants can afford to switch.
+- **Skeptical case.** The founder may have changed the pitch alone. The same equipment might still require a shutdown to install and repair.
+- **My vote.** Yes. I would take the risk that the design needs to change because the founder went looking for evidence at a second plant. I would reverse if the relevant shutdowns were unavoidable regardless of equipment choice. What caused the last stop and which part could a different design have prevented?
 
 ### Would we back them today, and why?
 
-Choose a side at the review date. Explain which argument wins, what we lose by waiting and what risk is worth taking. Separate a concern about the idea from a concern about this team. Cover an execution issue only when it changes the vote. Distinguish what must already be true from what backing the team could let them discover. A specialist may be the right judge years before a buyer.
+Give a **yes or no** at the review date. Name the assumption that decides it. If both perspectives point to the same vote, explain why the strongest objection leaves it intact. Which uncertainty would you accept, what must already be true and what do we lose by waiting? Separate doubt about the idea from doubt about the team. Cover execution only when it changes the vote. A specialist may be the right judge years before a buyer.
 
 End with one question that separates the competing explanations. Name the observation that would reverse your vote and what remains open if the answer is ambiguous. A second meeting is optional. Disclose prior familiarity and missing evidence.
 

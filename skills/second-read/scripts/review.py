@@ -15,7 +15,7 @@ ROUND = PRE_SEED.with_name("round.md")
 SECTORS = PRE_SEED.with_name("sectors.md")
 COMPANY_MODES = ("pre-seed", "round")
 IDEA_FIELDS = ("insight", "change", "value", "ceiling")
-DECISION_FIELDS = ("entry", "opening", "business", "bridge", "miss", "countercase", "reversal")
+DECISION_FIELDS = ("entry", "business", "bridge", "miss", "countercase", "opening", "reversal")
 AXES = ("science", "differentiation", "potential_defensibility")
 VERDICTS = ("supported", "partial", "contradicted", "unresolved")
 
@@ -98,19 +98,24 @@ Add a decision object with short strings named {", ".join(DECISION_FIELDS)}.
 In entry state the date, stage and limits. Use business for the named thesis and
 who captures the benefit. In bridge explain what could endure even if the first plan fails.
 Use an object for decision.team with these fields and no founder rating:
-- judgment: one observed choice, why this problem mattered to them and your interpretation.
-- growth: an earlier and later choice or question, what changed and a rival explanation.
+- judgment: a choice that shows how the founder came to see this problem. What did
+  they decide for themselves, or persuade someone to contribute, with limited means?
+- growth: what changed between two observations, over what interval if known,
+  what they learned independently and a rival explanation.
   Use null for either field when unsupported. Always include both keys.
 - coaching: compare what they could become with and without specific, realistic investor
   help. Say what remains theirs to decide and whether your vote depends on the help.
 - revisit: one question that could separate your interpretation from its rival.
 - evidence: exact citations for judgment and growth. Use [] only if both are null.
-In miss imagine passing on a great company. Name the clue we could have misread at entry.
-In countercase explain how the same facts could lead us to invest for the wrong reason.
-Set bet to yes or no on backing the founders as of the decision date. In opening
-explain which argument wins. In reversal give one observation that would flip the vote.
 Include evidence inside decision as a nonempty array of exact citations, each formatted
-{{"source":"ID","quote":"contiguous original passage"}}."""
+{{"source":"ID","quote":"contiguous original passage"}}. Put the short passage both
+perspectives interpret first. Draft each from the record before choosing a vote.
+In miss explain how this clue could reveal an exceptional founder and what could
+change for the industry. Mark future abilities as conjecture.
+In countercase give the strongest other reading of that clue and explain how we
+could mistake the story for an advantage. Address the idea if founder evidence is absent.
+In opening name the assumption that decides the vote and which uncertainty is worth
+taking. Set bet to yes or no at the decision date. In reversal say what would flip it."""
         if case.get("pricing"):
             prompt += """
 In decision set call to invest, pass or unpriced and give a nonempty price explanation.
@@ -248,6 +253,8 @@ def scorecard(answer, case):
             raise ValueError("omit price and call unless pricing was requested")
         if not all(text(decision.get(k)) for k in DECISION_FIELDS):
             raise ValueError("round decision needs " + ", ".join(DECISION_FIELDS))
+        if decision["miss"].strip().casefold() == decision["countercase"].strip().casefold():
+            raise ValueError("give distinct interpretations of the same evidence")
         team = decision.get("team")
         if not isinstance(team, dict) or set(team) != {"judgment", "growth", "coaching", "revisit", "evidence"}:
             raise ValueError("team needs judgment, growth, coaching, revisit and evidence")
@@ -264,12 +271,14 @@ def scorecard(answer, case):
         rows.append(f"Investor contribution | {team['coaching']}")
         rows.append(f"Business | {decision['business']}")
         rows.append(f"What could endure | {decision['bridge']}")
-        rows.append(f"What a pass could miss | {decision['miss']}")
-        rows.append(f"How we could fool ourselves | {decision['countercase']}")
         refs = citations(decision, case, allow_empty=False)
+        passage = decision["evidence"][0]
+        rows.append(f"Shared evidence | {passage['source']} | {json.dumps(passage['quote'], ensure_ascii=False)}")
+        rows.append(f"Outlier case | {decision['miss']}")
+        rows.append(f"Skeptical case | {decision['countercase']}")
         rows.append(f"{case['stage'].capitalize()} | Back the bet: {decision['bet']}{cheque} | "
                     f"sources {', '.join(sorted(refs))}")
-        rows.append(f"Why | {decision['opening']}")
+        rows.append(f"What decides the vote | {decision['opening']}")
         rows.append(f"Revisit | {team['revisit']}")
         rows.append(f"What would change the vote | {decision['reversal']}")
         if case.get("pricing"):
